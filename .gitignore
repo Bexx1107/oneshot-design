@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.last_session.json
+taste.json
+.DS_Store

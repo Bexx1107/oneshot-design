@@ -1,7 +1,7 @@
 {
-  "total": 334,
+  "total": 307,
   "fontshare_studio_exclusive": 37,
-  "google_latin_ext": 297,
+  "google_latin_ext": 270,
   "display_voices": {
     "editorial_serif": 52,
     "studio_grotesque": 24,
@@ -9,7 +9,7 @@
     "architectural_display": 73
   },
   "display_capable": 166,
-  "body_capable": 218,
+  "body_capable": 186,
   "mono_capable": 30,
   "quarantined_cliches": [
     "arimo",
@@ -183,42 +183,6 @@
       }
     },
     {
-      "family": "Synonym",
-      "provider": "fontshare",
-      "slug": "synonym",
-      "category": "sans",
-      "display_voice": "studio_grotesque",
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {
-        "200": "https://cdn.fontshare.com/wf/DWLDF76EZPJP6YRY5MHXTIXADWM5CMQ4/L7NK22M2DZFJAKYMM6XND26LIPTZKTGS/J2GX7J4D2FCU7L3RTOGLSQYP5DNR5NF7.woff2",
-        "300": "https://cdn.fontshare.com/wf/KSR3BNNQT6EDHIEHW36SBE5BHCHOBS3B/5R2AM4YEUB37PBSUICUPJTP7OZUBUIJZ/3LQZJYXAXUFIFQJUAS4R5LI5GQXCZOKQ.woff2",
-        "400": "https://cdn.fontshare.com/wf/DFYGA7EPVEG7D7UPFPAIYFH2F4NM27PX/EVVPJ6WZV4QLGKO7KZL6GMJI3CXH433B/EMRNL4XMLBJQUVRD4I5XB7IIBFI5JC3Z.woff2",
-        "500": "https://cdn.fontshare.com/wf/FGFTDNARUVIBDKBH6IHNBOQNDT4HPTOW/DQI5KYN7O74HFIZJLVB36XBKUIAOAGYJ/DXASCID3BXP555YRRIR7LNOVRX77YPHC.woff2",
-        "600": "https://cdn.fontshare.com/wf/OLXBPT3HV3XOCH3GZ75POZQQZCOITSOK/PRXXQBEUWYC7F2NHKCW2Y26DH5XJSZWW/R55OPPYH4ZWP55QB6AHSS5YT3TLGUGNE.woff2",
-        "700": "https://cdn.fontshare.com/wf/M4NZQ2JCB6MXNBRDCL62PCUDE7GQYMSM/35C25Y5LCQENYUX4Z56WXZUM5HXPAB2L/LICKIETVGV4KBVZA3MNOBQA4VS4YJI7F.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.766,
-        "thickness": 0.5,
-        "expressiveness": 0.224,
-        "line_height": 1.186
-      }
-    },
-    {
       "family": "Rowan",
       "provider": "fontshare",
       "slug": "rowan",
@@ -250,6 +214,40 @@
         "thickness": 0.5,
         "expressiveness": 0.324,
         "line_height": 1.186
+      }
+    },
+    {
+      "family": "Gambetta",
+      "provider": "fontshare",
+      "slug": "gambetta",
+      "category": "serif",
+      "display_voice": "editorial_serif",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/54LXI2OCUZKIGXGLIPZLVAKCWLEVCWJ5/SMBRL4FXBYZFKSDA2XRPY55FMWX246T3/XV7ESZCVQJEU7XKHJW4AOX3XECHBBT2B.woff2",
+        "400": "https://cdn.fontshare.com/wf/UZPXFLPCL3LPXEMLR5DTVJKV74OXXAV4/6OFIA3NPHGHWKE52SKZL7EQ4WH22JUMB/ODDSCHC7OZCRRQJDJV5LMJKTGF7URFO4.woff2",
+        "500": "https://cdn.fontshare.com/wf/LTP7L3IV35TGGKXISPM35MXAMA7PX7BF/JOULNGXDDVVIJYXX35DI2FQJG2H4EOGJ/UMQTMTAEPCAFNEJDVEURBIXJENGOHOWO.woff2",
+        "600": "https://cdn.fontshare.com/wf/65DOO47KPW62HT2XE74NDRJWHMMD66TW/5PVPZKX2K4M6LDOCQUGGRQ7DLAVNXB2D/6KRVTMHEY26GBVOWXYL6F3ZLGUXE5ZD5.woff2",
+        "700": "https://cdn.fontshare.com/wf/WOIRGZ7T5ERZLQWEZC5Y5LLHOCZXTMCM/R2YNHTDIDGFZLQWUMMIJSSFU2CUMQYZ5/RMBKFTS6UFOXVBCL3EVCXLWRQBA3PN4K.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": false,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 1.0,
+        "width": 0.877,
+        "thickness": 0.5,
+        "expressiveness": 0.61,
+        "line_height": 1.15
       }
     },
     {
@@ -291,13 +289,14 @@
       }
     },
     {
-      "family": "Gambetta",
+      "family": "Synonym",
       "provider": "fontshare",
-      "slug": "gambetta",
-      "category": "serif",
-      "display_voice": "editorial_serif",
-      "fallback": "serif",
+      "slug": "synonym",
+      "category": "sans",
+      "display_voice": "studio_grotesque",
+      "fallback": "sans-serif",
       "weights": [
+        200,
         300,
         400,
         500,
@@ -305,23 +304,24 @@
         700
       ],
       "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/54LXI2OCUZKIGXGLIPZLVAKCWLEVCWJ5/SMBRL4FXBYZFKSDA2XRPY55FMWX246T3/XV7ESZCVQJEU7XKHJW4AOX3XECHBBT2B.woff2",
-        "400": "https://cdn.fontshare.com/wf/UZPXFLPCL3LPXEMLR5DTVJKV74OXXAV4/6OFIA3NPHGHWKE52SKZL7EQ4WH22JUMB/ODDSCHC7OZCRRQJDJV5LMJKTGF7URFO4.woff2",
-        "500": "https://cdn.fontshare.com/wf/LTP7L3IV35TGGKXISPM35MXAMA7PX7BF/JOULNGXDDVVIJYXX35DI2FQJG2H4EOGJ/UMQTMTAEPCAFNEJDVEURBIXJENGOHOWO.woff2",
-        "600": "https://cdn.fontshare.com/wf/65DOO47KPW62HT2XE74NDRJWHMMD66TW/5PVPZKX2K4M6LDOCQUGGRQ7DLAVNXB2D/6KRVTMHEY26GBVOWXYL6F3ZLGUXE5ZD5.woff2",
-        "700": "https://cdn.fontshare.com/wf/WOIRGZ7T5ERZLQWEZC5Y5LLHOCZXTMCM/R2YNHTDIDGFZLQWUMMIJSSFU2CUMQYZ5/RMBKFTS6UFOXVBCL3EVCXLWRQBA3PN4K.woff2"
+        "200": "https://cdn.fontshare.com/wf/DWLDF76EZPJP6YRY5MHXTIXADWM5CMQ4/L7NK22M2DZFJAKYMM6XND26LIPTZKTGS/J2GX7J4D2FCU7L3RTOGLSQYP5DNR5NF7.woff2",
+        "300": "https://cdn.fontshare.com/wf/KSR3BNNQT6EDHIEHW36SBE5BHCHOBS3B/5R2AM4YEUB37PBSUICUPJTP7OZUBUIJZ/3LQZJYXAXUFIFQJUAS4R5LI5GQXCZOKQ.woff2",
+        "400": "https://cdn.fontshare.com/wf/DFYGA7EPVEG7D7UPFPAIYFH2F4NM27PX/EVVPJ6WZV4QLGKO7KZL6GMJI3CXH433B/EMRNL4XMLBJQUVRD4I5XB7IIBFI5JC3Z.woff2",
+        "500": "https://cdn.fontshare.com/wf/FGFTDNARUVIBDKBH6IHNBOQNDT4HPTOW/DQI5KYN7O74HFIZJLVB36XBKUIAOAGYJ/DXASCID3BXP555YRRIR7LNOVRX77YPHC.woff2",
+        "600": "https://cdn.fontshare.com/wf/OLXBPT3HV3XOCH3GZ75POZQQZCOITSOK/PRXXQBEUWYC7F2NHKCW2Y26DH5XJSZWW/R55OPPYH4ZWP55QB6AHSS5YT3TLGUGNE.woff2",
+        "700": "https://cdn.fontshare.com/wf/M4NZQ2JCB6MXNBRDCL62PCUDE7GQYMSM/35C25Y5LCQENYUX4Z56WXZUM5HXPAB2L/LICKIETVGV4KBVZA3MNOBQA4VS4YJI7F.woff2"
       },
       "has_italic": false,
       "variable_axes": [],
-      "can_body": false,
+      "can_body": true,
       "can_display": true,
       "can_mono": false,
       "metrics": {
-        "serifness": 1.0,
-        "width": 0.877,
+        "serifness": 0.0,
+        "width": 0.766,
         "thickness": 0.5,
-        "expressiveness": 0.61,
-        "line_height": 1.15
+        "expressiveness": 0.224,
+        "line_height": 1.186
       }
     },
     {
@@ -1101,25 +1101,27 @@
       }
     },
     {
-      "family": "Recia",
+      "family": "Zodiak",
       "provider": "fontshare",
-      "slug": "recia",
+      "slug": "zodiak",
       "category": "serif",
-      "display_voice": "humanist_craft",
+      "display_voice": "editorial_serif",
       "fallback": "serif",
       "weights": [
+        100,
         300,
         400,
-        500,
-        600,
-        700
+        700,
+        800,
+        900
       ],
       "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/EP4WIJOZPPBZK45EOCTPU5VINP5ZCHML/KZSXKJ4OJZ523SRRX6MMVXFNYKBXNRHK/C7OPE6SKCLHRIR66VBAFUEISDQNN7NYV.woff2",
-        "400": "https://cdn.fontshare.com/wf/EKDHFA4MOYSEQZ5LG2FYZ7GAQBIWU2OL/ZPCLM6EWF2NHNYTV2CI37X2H5DIZZOAE/7XCHJ2FE6VSSCGPUIM7FUFFMDGQZLWVU.woff2",
-        "500": "https://cdn.fontshare.com/wf/4MYQ6SZYXY7R24PWTWBCGJ5AO2EDR3JN/ZYFYHBM6EBDRGCC2Z6U7KKNLHUBDN4BD/YNLBEMQ7XP3SU43UWNDZAIPS34435QDM.woff2",
-        "600": "https://cdn.fontshare.com/wf/PBY56LM5FFEBDIZDNUUO76YQXDZJGC42/2CTKRJA5DZMZ47NTYGQOXKSH3D32R4QS/GPQV7JYHDGWFCQ75A2JN2FRBNZESM3IN.woff2",
-        "700": "https://cdn.fontshare.com/wf/UCVFHWZFI6VWYBJNGRULXP6L77MDNSO7/JI5ONTUPXCI7TK6W6MKI47NHH5YP6XBV/OWV5NCA5735TAGOQ3FYUNIHLKYJVZ6LI.woff2"
+        "100": "https://cdn.fontshare.com/wf/TO52MINGLTSYMQYMNWEPPJOYXFXV6GU7/OK23ITC6O5JIDJIVGWRPYNND5ALUMFMO/WFUCMBYRQ2M6KKR2J6JHCB7OU2677MV4.woff2",
+        "300": "https://cdn.fontshare.com/wf/IF5ZIT3FMSFNWCWOG7ZASDFHEMLSIUEE/OMOWAZNE73OKOHTUSHA6P7FH44MIVQTO/UREX64UV4XADQWU6EF6JRA5XVIEJPRP4.woff2",
+        "400": "https://cdn.fontshare.com/wf/ECUEQQ5BLZLFJS3PPLWOEEVS7SQONQMH/WNTXEMDDVWUVWDURRKDXCJC6G7TMP277/TBWKTFSYABV4KN4GNIJMAOQUOTYBUWB3.woff2",
+        "700": "https://cdn.fontshare.com/wf/63K42MQSJZ57SBX4XJ4J7L4M5IM6V2HQ/DTT4Y5AJV6DYRVZQST5O4K2E6SESQNV3/VGG36BIEB6ODAX4ZN7UV43FK742PFGDV.woff2",
+        "800": "https://cdn.fontshare.com/wf/A6U4G5UNFS3UVTXKRHBP6I4WIG25I5P6/S43VVGQNPWABEEINYIB3HOT5WBP7JDFU/7BCVT6EXVT32KF7LTFPU7KBYLR463OET.woff2",
+        "900": "https://cdn.fontshare.com/wf/M7LM45Y7I7SGBX7VDIU2OOS2B25Z6SHP/EPCQVGBI6ODRRDJYRA7KPCH5OTK5TJVX/DXMDRQ75ZJD6EXQHKMOW3LYNEVM3GYH6.woff2"
       },
       "has_italic": false,
       "variable_axes": [],
@@ -1128,44 +1130,10 @@
       "can_mono": false,
       "metrics": {
         "serifness": 1.0,
-        "width": 0.877,
+        "width": 0.766,
         "thickness": 0.5,
-        "expressiveness": 0.337,
-        "line_height": 1.207
-      }
-    },
-    {
-      "family": "Plein",
-      "provider": "fontshare",
-      "slug": "plein",
-      "category": "sans",
-      "display_voice": "studio_grotesque",
-      "fallback": "sans-serif",
-      "weights": [
-        300,
-        400,
-        500,
-        700,
-        900
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/I7B77Y5EXENYKOPCCIHY6G3IMY2GWKPE/AJBNJP4E4YX3GPYJQP34CKS7V24H63LX/PTDEYSNMFHSKPTJYUDB5NT6GPYNVMFOL.woff2",
-        "400": "https://cdn.fontshare.com/wf/KPP7PTIEVUFOAIUHFEZR32CC7MXUW4FO/SZUYWFM6G5VZGDODRNW3WTVNTZLUYT7T/PKLORZOG2NRJL4UEJVYU334KLICDN2UW.woff2",
-        "500": "https://cdn.fontshare.com/wf/LXBUVZ5GZM5VXMNBQTPWRERAJDBJJQRQ/VIZHC2BL4P47U6NUECP6HVLUHOMK4GNB/MNGXIZV722WRVVTC4EPCRCSLLB6OX4ZV.woff2",
-        "700": "https://cdn.fontshare.com/wf/MWTPXBQEIUM3HZSV5S7ELGRLSIE2PQWW/RIGN2UZVGZVE3KGJ7KUOAKK43ZYFMRFV/RDZVZJY7FMJJ4X6FSXLIXD57DCCWLB7A.woff2",
-        "900": "https://cdn.fontshare.com/wf/36DPRUSR7CTYT7H4AII2LFWUCUF34CG2/W7QIKH2GMJXGAO6PJ45CTJN6NB3YVVKU/Y2D4GNO2UQ5RKL4HM4YSLRJG7GIIDZON.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.267,
-        "line_height": 1.15
+        "expressiveness": 0.353,
+        "line_height": 1.157
       }
     },
     {
@@ -1275,6 +1243,40 @@
       }
     },
     {
+      "family": "Recia",
+      "provider": "fontshare",
+      "slug": "recia",
+      "category": "serif",
+      "display_voice": "humanist_craft",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/EP4WIJOZPPBZK45EOCTPU5VINP5ZCHML/KZSXKJ4OJZ523SRRX6MMVXFNYKBXNRHK/C7OPE6SKCLHRIR66VBAFUEISDQNN7NYV.woff2",
+        "400": "https://cdn.fontshare.com/wf/EKDHFA4MOYSEQZ5LG2FYZ7GAQBIWU2OL/ZPCLM6EWF2NHNYTV2CI37X2H5DIZZOAE/7XCHJ2FE6VSSCGPUIM7FUFFMDGQZLWVU.woff2",
+        "500": "https://cdn.fontshare.com/wf/4MYQ6SZYXY7R24PWTWBCGJ5AO2EDR3JN/ZYFYHBM6EBDRGCC2Z6U7KKNLHUBDN4BD/YNLBEMQ7XP3SU43UWNDZAIPS34435QDM.woff2",
+        "600": "https://cdn.fontshare.com/wf/PBY56LM5FFEBDIZDNUUO76YQXDZJGC42/2CTKRJA5DZMZ47NTYGQOXKSH3D32R4QS/GPQV7JYHDGWFCQ75A2JN2FRBNZESM3IN.woff2",
+        "700": "https://cdn.fontshare.com/wf/UCVFHWZFI6VWYBJNGRULXP6L77MDNSO7/JI5ONTUPXCI7TK6W6MKI47NHH5YP6XBV/OWV5NCA5735TAGOQ3FYUNIHLKYJVZ6LI.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": true,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 1.0,
+        "width": 0.877,
+        "thickness": 0.5,
+        "expressiveness": 0.337,
+        "line_height": 1.207
+      }
+    },
+    {
       "family": "Stardom",
       "provider": "fontshare",
       "slug": "stardom",
@@ -1298,42 +1300,6 @@
         "thickness": 0.5,
         "expressiveness": 0.593,
         "line_height": 1.15
-      }
-    },
-    {
-      "family": "Zodiak",
-      "provider": "fontshare",
-      "slug": "zodiak",
-      "category": "serif",
-      "display_voice": "editorial_serif",
-      "fallback": "serif",
-      "weights": [
-        100,
-        300,
-        400,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {
-        "100": "https://cdn.fontshare.com/wf/TO52MINGLTSYMQYMNWEPPJOYXFXV6GU7/OK23ITC6O5JIDJIVGWRPYNND5ALUMFMO/WFUCMBYRQ2M6KKR2J6JHCB7OU2677MV4.woff2",
-        "300": "https://cdn.fontshare.com/wf/IF5ZIT3FMSFNWCWOG7ZASDFHEMLSIUEE/OMOWAZNE73OKOHTUSHA6P7FH44MIVQTO/UREX64UV4XADQWU6EF6JRA5XVIEJPRP4.woff2",
-        "400": "https://cdn.fontshare.com/wf/ECUEQQ5BLZLFJS3PPLWOEEVS7SQONQMH/WNTXEMDDVWUVWDURRKDXCJC6G7TMP277/TBWKTFSYABV4KN4GNIJMAOQUOTYBUWB3.woff2",
-        "700": "https://cdn.fontshare.com/wf/63K42MQSJZ57SBX4XJ4J7L4M5IM6V2HQ/DTT4Y5AJV6DYRVZQST5O4K2E6SESQNV3/VGG36BIEB6ODAX4ZN7UV43FK742PFGDV.woff2",
-        "800": "https://cdn.fontshare.com/wf/A6U4G5UNFS3UVTXKRHBP6I4WIG25I5P6/S43VVGQNPWABEEINYIB3HOT5WBP7JDFU/7BCVT6EXVT32KF7LTFPU7KBYLR463OET.woff2",
-        "900": "https://cdn.fontshare.com/wf/M7LM45Y7I7SGBX7VDIU2OOS2B25Z6SHP/EPCQVGBI6ODRRDJYRA7KPCH5OTK5TJVX/DXMDRQ75ZJD6EXQHKMOW3LYNEVM3GYH6.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.766,
-        "thickness": 0.5,
-        "expressiveness": 0.353,
-        "line_height": 1.157
       }
     },
     {
@@ -1397,6 +1363,40 @@
       }
     },
     {
+      "family": "Plein",
+      "provider": "fontshare",
+      "slug": "plein",
+      "category": "sans",
+      "display_voice": "studio_grotesque",
+      "fallback": "sans-serif",
+      "weights": [
+        300,
+        400,
+        500,
+        700,
+        900
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/I7B77Y5EXENYKOPCCIHY6G3IMY2GWKPE/AJBNJP4E4YX3GPYJQP34CKS7V24H63LX/PTDEYSNMFHSKPTJYUDB5NT6GPYNVMFOL.woff2",
+        "400": "https://cdn.fontshare.com/wf/KPP7PTIEVUFOAIUHFEZR32CC7MXUW4FO/SZUYWFM6G5VZGDODRNW3WTVNTZLUYT7T/PKLORZOG2NRJL4UEJVYU334KLICDN2UW.woff2",
+        "500": "https://cdn.fontshare.com/wf/LXBUVZ5GZM5VXMNBQTPWRERAJDBJJQRQ/VIZHC2BL4P47U6NUECP6HVLUHOMK4GNB/MNGXIZV722WRVVTC4EPCRCSLLB6OX4ZV.woff2",
+        "700": "https://cdn.fontshare.com/wf/MWTPXBQEIUM3HZSV5S7ELGRLSIE2PQWW/RIGN2UZVGZVE3KGJ7KUOAKK43ZYFMRFV/RDZVZJY7FMJJ4X6FSXLIXD57DCCWLB7A.woff2",
+        "900": "https://cdn.fontshare.com/wf/36DPRUSR7CTYT7H4AII2LFWUCUF34CG2/W7QIKH2GMJXGAO6PJ45CTJN6NB3YVVKU/Y2D4GNO2UQ5RKL4HM4YSLRJG7GIIDZON.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": true,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 0.0,
+        "width": 0.877,
+        "thickness": 0.5,
+        "expressiveness": 0.267,
+        "line_height": 1.15
+      }
+    },
+    {
       "family": "AR One Sans",
       "provider": "google",
       "slug": "AR+One+Sans",
@@ -1450,7 +1450,7 @@
         "wdth",
         "wght"
       ],
-      "can_body": true,
+      "can_body": false,
       "can_display": true,
       "can_mono": false,
       "metrics": {
@@ -1645,7 +1645,7 @@
       "variable_axes": [
         "wght"
       ],
-      "can_body": true,
+      "can_body": false,
       "can_display": true,
       "can_mono": false,
       "metrics": {
@@ -1717,40 +1717,6 @@
         "width": 0.429,
         "thickness": 0.429,
         "expressiveness": 0.295,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Alumni Sans",
-      "provider": "google",
-      "slug": "Alumni+Sans",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.209,
         "line_height": 1.2
       }
     },
@@ -1972,38 +1938,6 @@
       }
     },
     {
-      "family": "Antonio",
-      "provider": "google",
-      "slug": "Antonio",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.179,
-        "line_height": 1.294
-      }
-    },
-    {
       "family": "Anybody",
       "provider": "google",
       "slug": "Anybody",
@@ -2071,66 +2005,6 @@
         "thickness": 0.429,
         "expressiveness": 0.307,
         "line_height": 1.088
-      }
-    },
-    {
-      "family": "Archivo Narrow",
-      "provider": "google",
-      "slug": "Archivo+Narrow",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.571,
-        "thickness": 0.429,
-        "expressiveness": 0.154,
-        "line_height": 1.347
-      }
-    },
-    {
-      "family": "Asap Condensed",
-      "provider": "google",
-      "slug": "Asap+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.183,
-        "line_height": 1.146
       }
     },
     {
@@ -2295,70 +2169,6 @@
         "width": 0.429,
         "thickness": 0.429,
         "expressiveness": 0.129,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Barlow Condensed",
-      "provider": "google",
-      "slug": "Barlow+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.133,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Barlow Semi Condensed",
-      "provider": "google",
-      "slug": "Barlow+Semi+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.146,
         "line_height": 1.2
       }
     },
@@ -2780,33 +2590,6 @@
         "thickness": 0.429,
         "expressiveness": 0.48,
         "line_height": 1.301
-      }
-    },
-    {
-      "family": "Cabin Condensed",
-      "provider": "google",
-      "slug": "Cabin+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.571,
-        "thickness": 0.429,
-        "expressiveness": 0.22,
-        "line_height": 1.215
       }
     },
     {
@@ -3357,35 +3140,6 @@
       }
     },
     {
-      "family": "Cuprum",
-      "provider": "google",
-      "slug": "Cuprum",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.571,
-        "thickness": 0.429,
-        "expressiveness": 0.214,
-        "line_height": 1.155
-      }
-    },
-    {
       "family": "DM Mono",
       "provider": "google",
       "slug": "DM+Mono",
@@ -3514,38 +3268,6 @@
       }
     },
     {
-      "family": "Dosis",
-      "provider": "google",
-      "slug": "Dosis",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.571,
-        "thickness": 0.286,
-        "expressiveness": 0.144,
-        "line_height": 1.264
-      }
-    },
-    {
       "family": "Doto",
       "provider": "google",
       "slug": "Doto",
@@ -3608,36 +3330,6 @@
         "thickness": 0.429,
         "expressiveness": 0.807,
         "line_height": 1.2
-      }
-    },
-    {
-      "family": "EB Garamond",
-      "provider": "google",
-      "slug": "EB+Garamond",
-      "category": "serif",
-      "display_voice": null,
-      "fallback": "serif",
-      "weights": [
-        400,
-        500,
-        600,
-        700,
-        800
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.571,
-        "thickness": 0.286,
-        "expressiveness": 0.257,
-        "line_height": 1.305
       }
     },
     {
@@ -3706,134 +3398,6 @@
         "width": 0.429,
         "thickness": 0.429,
         "expressiveness": 0.352,
-        "line_height": 1.25
-      }
-    },
-    {
-      "family": "Encode Sans Condensed",
-      "provider": "google",
-      "slug": "Encode+Sans+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.192,
-        "line_height": 1.25
-      }
-    },
-    {
-      "family": "Encode Sans Expanded",
-      "provider": "google",
-      "slug": "Encode+Sans+Expanded",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.28,
-        "line_height": 1.25
-      }
-    },
-    {
-      "family": "Encode Sans Semi Condensed",
-      "provider": "google",
-      "slug": "Encode+Sans+Semi+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.28,
-        "line_height": 1.25
-      }
-    },
-    {
-      "family": "Encode Sans Semi Expanded",
-      "provider": "google",
-      "slug": "Encode+Sans+Semi+Expanded",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.28,
         "line_height": 1.25
       }
     },
@@ -4297,70 +3861,6 @@
         "width": 0.429,
         "thickness": 0.429,
         "expressiveness": 0.133,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Fira Sans Condensed",
-      "provider": "google",
-      "slug": "Fira+Sans+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.169,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Fira Sans Extra Condensed",
-      "provider": "google",
-      "slug": "Fira+Sans+Extra+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.198,
         "line_height": 1.2
       }
     },
@@ -5164,36 +4664,6 @@
       }
     },
     {
-      "family": "IBM Plex Sans Condensed",
-      "provider": "google",
-      "slug": "IBM+Plex+Sans+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.176,
-        "line_height": 1.3
-      }
-    },
-    {
       "family": "IBM Plex Serif",
       "provider": "google",
       "slug": "IBM+Plex+Serif",
@@ -5597,38 +5067,6 @@
         "thickness": 0.429,
         "expressiveness": 0.128,
         "line_height": 1.32
-      }
-    },
-    {
-      "family": "Josefin Sans",
-      "provider": "google",
-      "slug": "Josefin+Sans",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.571,
-        "thickness": 0.286,
-        "expressiveness": 0.139,
-        "line_height": 1.0
       }
     },
     {
@@ -6285,7 +5723,7 @@
       "variable_axes": [
         "wght"
       ],
-      "can_body": true,
+      "can_body": false,
       "can_display": true,
       "can_mono": false,
       "metrics": {
@@ -6635,36 +6073,6 @@
         "thickness": 0.429,
         "expressiveness": 0.28,
         "line_height": 1.25
-      }
-    },
-    {
-      "family": "Mohave",
-      "provider": "google",
-      "slug": "Mohave",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.28,
-        "line_height": 1.393
       }
     },
     {
@@ -7326,37 +6734,6 @@
       }
     },
     {
-      "family": "Parkinsans",
-      "provider": "google",
-      "slug": "Parkinsans",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700,
-        800
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.237,
-        "line_height": 1.4
-      }
-    },
-    {
       "family": "Pathway Extreme",
       "provider": "google",
       "slug": "Pathway+Extreme",
@@ -7381,7 +6758,7 @@
         "wdth",
         "wght"
       ],
-      "can_body": true,
+      "can_body": false,
       "can_display": true,
       "can_mono": false,
       "metrics": {
@@ -8192,39 +7569,6 @@
       }
     },
     {
-      "family": "Reddit Sans Condensed",
-      "provider": "google",
-      "slug": "Reddit+Sans+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.28,
-        "line_height": 1.299
-      }
-    },
-    {
       "family": "Rethink Sans",
       "provider": "google",
       "slug": "Rethink+Sans",
@@ -8815,40 +8159,6 @@
       }
     },
     {
-      "family": "Smooch Sans",
-      "provider": "google",
-      "slug": "Smooch+Sans",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.132,
-        "line_height": 1.2
-      }
-    },
-    {
       "family": "Sofia Sans",
       "provider": "google",
       "slug": "Sofia+Sans",
@@ -8879,108 +8189,6 @@
         "width": 0.429,
         "thickness": 0.429,
         "expressiveness": 0.164,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Sofia Sans Condensed",
-      "provider": "google",
-      "slug": "Sofia+Sans+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.187,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Sofia Sans Extra Condensed",
-      "provider": "google",
-      "slug": "Sofia+Sans+Extra+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.201,
-        "line_height": 1.2
-      }
-    },
-    {
-      "family": "Sofia Sans Semi Condensed",
-      "provider": "google",
-      "slug": "Sofia+Sans+Semi+Condensed",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.253,
         "line_height": 1.2
       }
     },
@@ -9903,7 +9111,7 @@
         "wdth",
         "wght"
       ],
-      "can_body": true,
+      "can_body": false,
       "can_display": true,
       "can_mono": false,
       "metrics": {
@@ -10410,37 +9618,6 @@
       }
     },
     {
-      "family": "Yanone Kaffeesatz",
-      "provider": "google",
-      "slug": "Yanone+Kaffeesatz",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {},
-      "has_italic": false,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.286,
-        "expressiveness": 0.173,
-        "line_height": 0.992
-      }
-    },
-    {
       "family": "Yrsa",
       "provider": "google",
       "slug": "Yrsa",
@@ -10603,39 +9780,6 @@
         "width": 0.429,
         "thickness": 0.429,
         "expressiveness": 0.422,
-        "line_height": 1.214
-      }
-    },
-    {
-      "family": "Zalando Sans Expanded",
-      "provider": "google",
-      "slug": "Zalando+Sans+Expanded",
-      "category": "sans",
-      "display_voice": null,
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900
-      ],
-      "woff2_files": {},
-      "has_italic": true,
-      "variable_axes": [
-        "wght"
-      ],
-      "can_body": true,
-      "can_display": false,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.429,
-        "thickness": 0.429,
-        "expressiveness": 0.228,
         "line_height": 1.214
       }
     },

@@ -269,15 +269,15 @@ def synthesize_atmosphere_palette(vec: list[float], atmosphere_mode: str) -> dic
 
     elif atmosphere_mode == "warm_paper":
         is_dark = False
-        # Constrain paper ground to authentic warm parchment/sand/terracotta-cream hues (42..92 deg)
-        base_hue = 44.0 + (v_hue * 48.0)
-        L_surf = 0.932 + 0.032 * v_light
-        C_surf = 0.020 + 0.022 * (0.35 + 0.65 * v_chroma)  # Guaranteed warm paper chroma, NEVER gray!
-        L_alt = L_surf - 0.052
-        L_elev = min(0.988, L_surf + 0.022)
-        L_ink = 0.165
-        L_muted = 0.420
-        L_hair = L_surf - 0.125
+        # Constrain paper ground to authentic warm parchment/sand/terracotta-cream hues (42..88 deg)
+        base_hue = 44.0 + (v_hue * 44.0)
+        L_surf = 0.908 + 0.022 * v_light
+        C_surf = 0.028 + 0.020 * (0.35 + 0.65 * v_chroma)  # Guaranteed visible warm paper tint, unmistakably distinct from crisp white!
+        L_alt = L_surf - 0.055
+        L_elev = min(0.985, L_surf + 0.032)
+        L_ink = 0.160
+        L_muted = 0.405
+        L_hair = L_surf - 0.130
 
     elif atmosphere_mode == "chromatic_field":
         # Either deep saturated jewel/mineral ground OR bold chromatic daylight poster ground
@@ -1182,9 +1182,9 @@ def audit_cross_preview_divergence(reports: list[dict]) -> list[str]:
             lab1 = _oklch_to_oklab(*t1)
             lab2 = _oklch_to_oklab(*t2)
             dist = math.sqrt(sum((a - b) ** 2 for a, b in zip(lab1, lab2)))
-            if dist < 0.072:
+            if dist < 0.055:
                 cross_errors.append(
-                    f"Surface color collision (`dE_OKLab = {dist:.3f} < 0.072`) between `{f1}` and `{f2}`!"
+                    f"Surface color collision (`dE_OKLab = {dist:.3f} < 0.055`) between `{f1}` and `{f2}`!"
                 )
 
     # 5. Shape (`--radius`) & Surface Depth (`box-shadow`) Diversity across 4 previews

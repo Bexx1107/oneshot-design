@@ -197,18 +197,21 @@ def build_google_fonts() -> list[dict]:
             + 0.16 * clamp01(pop / 800.0)
         )
 
-        is_display_serif = bool(re.search(
-            r"\b(cormorant|bodoni|cinzel|prata|italiana|rozha|yeseva|chonburi|castoro|instrument serif|young serif|dm serif)\b",
+        is_unfit_for_body = bool(re.search(
+            r"\b(cormorant|bodoni|cinzel|prata|italiana|rozha|yeseva|chonburi|castoro|"
+            r"instrument serif|young serif|dm serif|condensed|narrow|compressed|expanded|"
+            r"smooch|josefin|dosis|rajdhani|teko|yanone|abel|cuprum|francois|fjalla|"
+            r"pathway|oswald|anton|antonio|big shoulders|alumni|advent|amatic|poiret|saira condensed)\b",
             name, re.I
         ))
         can_body = (
-            not is_display_serif
+            not is_unfit_for_body
             and role_cat in ("sans", "serif")
             and 400 in upright_weights
             and any(w in upright_weights for w in (500, 600, 700))
-            and 4.2 <= width <= 6.8
-            and 4.0 <= thickness <= 6.0
-            and line_height <= 1.40
+            and 4.5 <= width <= 6.4
+            and 4.2 <= thickness <= 5.8
+            and line_height <= 1.38
         )
         can_mono = role_cat == "mono" and 400 in upright_weights
         disp_voice = classify_display_voice(name, role_cat, width_norm, expressiveness, axes)

@@ -4,9 +4,12 @@ Builds data/typefaces.json directly from real optical metadata exposed by:
   1. Google Fonts Metadata API (https://fonts.google.com/metadata/fonts)
   2. Indian Type Foundry Fontshare API (https://api.fontshare.com/v2/fonts)
 
-Filters out non-Latin localization clones, icon/symbol fonts, comic/script/novelty faces,
-and both 1st-order defaults and 2nd-order AI cliche fonts. Stores exact available weights
-and measured optical metrics so runtime pairing never 404s and never uses hardcoded presets.
+Guarantees:
+  - Full `latin-ext` (Slovene, Croatian, Czech, Polish, German, French, etc. č/š/ž/ć/đ) glyph support.
+  - Direct `https://cdn.fontshare.com/...woff2` URLs stored per weight so `@font-face` works 100% on `file://`
+    (avoiding `api.fontshare.com/v2/css`'s broken protocol-relative `//cdn.fontshare.com` URLs).
+  - Strict separation of distinctive Display Voices (`display_voice`) vs high-legibility Body Workhorses (`can_body`),
+    banning MS Office/PostScript clones (Caladea, Carlito, Arimo, Tinos, Gelasio) and bland body fonts from Display.
 """
 
 import json
@@ -17,18 +20,43 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_PATH = BASE_DIR / "data" / "typefaces.json"
 
-# Quarantine both 1st-order defaults and 2nd-order "AI anti-slop" cliche fonts
+# Quarantine 1st-order defaults, 2nd-order AI cliches, and MS Office / PostScript metric clones
 QUARANTINED_FONTS = {
     # 1st-order monoculture defaults
-    "inter", "inter tight", "roboto", "roboto condensed", "roboto flex",
+    "inter", "inter tight", "roboto", "roboto condensed", "roboto flex", "roboto serif", "roboto slab",
     "open sans", "lato", "montserrat", "poppins", "nunito", "nunito sans",
-    "raleway", "ubuntu", "pt sans", "oswald", "merriweather",
+    "raleway", "ubuntu", "pt sans", "pt serif", "oswald", "merriweather", "merriweather sans",
+    "noto sans", "noto serif",
     # 2nd-order AI / indie-hacker starter-pack cliches
     "space grotesk", "space mono", "playfair display", "fraunces",
     "plus jakarta sans", "syne", "outfit", "dm serif display",
-    # System / comic / novelty
+    # MS Office / PostScript / ChromeOS metric clones (look identical to Arial, Times, Cambria, Calibri, Georgia)
+    "arimo", "tinos", "cousine", "caladea", "carlito", "gelasio",
+    # System / comic / script novelty
     "comic neue", "permanent marker", "pacifico", "lobster", "caveat",
     "dancing script", "satisfy", "shadows into light", "indie flower",
+}
+
+# Neutral body workhorses: excellent for body text, FORBIDDEN as hero Display fonts (except studio grotesques in product UI)
+BODY_ONLY_WORKHORSES = {
+    "archivo", "asap", "public sans", "source sans 3", "fira sans", "work sans",
+    "hind", "mulish", "karla", "rubik", "barlow", "heebo", "cabin", "catamaran",
+    "libre franklin", "encode sans", "assistant", "maven pro", "exo 2", "kanit",
+    "titillium web", "IBM plex sans".lower(), "overpass", "chivo", "signika",
+    "lora", "crimson pro", "crimson text", "libre baskerville", "literata",
+    "source serif 4", "bitter", "domine", "arvo", "zilla slab", "slabo 27px",
+    "eb garamond", "gentium book plus", "gentium plus", "amiri", "cardo",
+    "neuton", "rokkitt", "kreon", "glegoo", "lusitana", "caudex", "judson",
+    "noticia text", "volkhov", "tinos", "alegreya sans", "be vietnam pro",
+    "red hat text", "figtree", "albert sans", "onest", "lexend", "atkinson hyperlegible",
+}
+
+# Curated high-craft studio grotesques allowed as Display ONLY in the `studio_grotesque` voice slot
+STUDIO_GROTESQUES = {
+    "satoshi", "switzer", "general sans", "clash grotesk", "cabinet grotesk",
+    "schibsted grotesk", "familjen grotesk", "hanken grotesk", "bricolage grotesque",
+    "epilogue", "sora", "geist", "supreme", "author", "ranade", "alpino", "synonym",
+    "amulya", "plein", "red hat display", "urbanist", "instrument sans", "manrope", "dm sans",
 }
 
 NOVELTY_NAME_PATTERNS = re.compile(
@@ -37,7 +65,8 @@ NOVELTY_NAME_PATTERNS = re.compile(
     r"stencil|sketch|doodle|crafty|mystery|pirata|almendra|averia|bellota|"
     r"alkatra|arima|baloo|fredoka|comfortaa|quicksand|sniglet|chewy|bangers|"
     r"luckiest|boogaloo|carter|fugaz|racing|audiowide|orbitron|chakra|"
-    r"sharpie|striper|zerone|kola|rx100|array|kihim|boxing|zina|pally)\b",
+    r"sharpie|striper|zerone|kola|rx100|array|kihim|boxing|zina|pally|roundo|"
+    r"chillax|pilcrow|pramukh|paquito|hoover|quilon|nippo|excon|styro)\b",
     re.IGNORECASE,
 )
 
@@ -55,6 +84,35 @@ def clamp01(val: float) -> float:
     return round(max(0.0, min(1.0, val)), 3)
 
 
+def classify_display_voice(name: str, role_cat: str, width_norm: float, expressiveness: float, axes: list[str]) -> str | None:
+    """
+    Assigns every display-worthy font to one of 4 orthogonal typographic voice buckets,
+    or None if it is too generic/bland for display headlines.
+    """
+    low = name.lower()
+    if low in BODY_ONLY_WORKHORSES:
+        return None
+    if low in STUDIO_GROTESQUES:
+        return "studio_grotesque"
+    if role_cat == "mono":
+        return None
+    if role_cat == "serif":
+        # Distinguish high-contrast editorial serifs vs warm literary serifs
+        if expressiveness >= 0.36 or "opsz" in axes or any(
+            k in low for k in ("bodoni", "cormorant", "instrument serif", "gambarino", "boska", "zodiak", "melodrama", "new title", "young serif", "prata", "castoro", "dm serif", "yeseva", "rozha")
+        ):
+            return "editorial_serif"
+        return "humanist_craft"
+    if role_cat == "slab":
+        return "architectural_display"
+    if role_cat == "display":
+        return "architectural_display"
+    # Remaining sans-serifs: only qualify as architectural_display if genuinely distinctive in width/weight/axes
+    if abs(width_norm - 0.5) >= 0.16 or "wdth" in axes or expressiveness >= 0.42:
+        return "architectural_display"
+    return None
+
+
 def build_google_fonts() -> list[dict]:
     payload = fetch_json("https://fonts.google.com/metadata/fonts", strip_xssi=True)
     families = payload.get("familyMetadataList", [])
@@ -62,7 +120,8 @@ def build_google_fonts() -> list[dict]:
 
     for f in families:
         name = f.get("family", "").strip()
-        if not name or name.lower() in QUARANTINED_FONTS:
+        low = name.lower()
+        if not name or low in QUARANTINED_FONTS:
             continue
         if name.endswith(" SC") or NOVELTY_NAME_PATTERNS.search(name):
             continue
@@ -70,9 +129,12 @@ def build_google_fonts() -> list[dict]:
             continue
         if f.get("primaryScript") not in ("", None, "Latn"):
             continue
-        subsets = f.get("subsets") or []
-        if "latin" not in subsets:
+
+        # CRITICAL: Require BOTH latin AND latin-ext so č, š, ž, ć, đ, ä, ö, ü, é NEVER fall back!
+        subsets = set(f.get("subsets") or [])
+        if not {"latin", "latin-ext"}.issubset(subsets):
             continue
+
         cat = f.get("category", "")
         if cat not in ("Sans Serif", "Serif", "Display", "Monospace"):
             continue
@@ -93,22 +155,20 @@ def build_google_fonts() -> list[dict]:
         if not upright_weights:
             continue
 
-        # Quality bar: exclude 1-weight novelty Google Display fonts; require multi-weight or variable
-        if cat == "Display" and len(upright_weights) < 4 and not has_wght_axis:
+        if cat == "Display" and len(upright_weights) < 4 and not has_wght_axis and "Instrument Serif" not in name and "Young Serif" not in name:
             continue
         if cat == "Sans Serif" and len(upright_weights) < 3 and not has_wght_axis:
             continue
-        if cat in ("Serif", "Monospace") and len(upright_weights) < 2 and not has_wght_axis:
+        if cat in ("Serif", "Monospace") and len(upright_weights) < 2 and not has_wght_axis and "Instrument Serif" not in name:
             continue
 
-        # Skip ultra-overexposed top-18 global popularity defaults
         pop = int(f.get("popularity") or 999)
         if pop <= 18:
             continue
 
         ref_metrics = fonts_map.get("400") or fonts_map.get(str(upright_weights[0])) or {}
-        thickness = float(ref_metrics.get("thickness") or 5.0)  # typically 1..10
-        width = float(ref_metrics.get("width") or 5.0)          # typically 1..10
+        thickness = float(ref_metrics.get("thickness") or 5.0)
+        width = float(ref_metrics.get("width") or 5.0)
         line_height = float(ref_metrics.get("lineHeight") or 1.2)
 
         stroke = f.get("stroke") or cat
@@ -128,35 +188,31 @@ def build_google_fonts() -> list[dict]:
             role_cat = "sans"
             serifness = 0.0
 
-        max_w = max(upright_weights)
-        min_w = min(upright_weights)
-        weight_span = (max_w - min_w) / 800.0
-
         width_norm = clamp01((width - 2.0) / 7.0)
         thickness_norm = clamp01((thickness - 2.0) / 7.0)
         expressiveness = clamp01(
-            (0.45 if role_cat == "display" else 0.15 if role_cat in ("serif", "slab") else 0.05)
-            + 0.25 * abs(width_norm - 0.5) * 2.0
-            + 0.15 * ("opsz" in axes or "wdth" in axes)
-            + 0.20 * clamp01(pop / 800.0)
+            (0.45 if role_cat == "display" else 0.20 if role_cat in ("serif", "slab") else 0.08)
+            + 0.28 * abs(width_norm - 0.5) * 2.0
+            + 0.18 * ("opsz" in axes or "wdth" in axes)
+            + 0.16 * clamp01(pop / 800.0)
         )
 
-        is_display_serif = bool(re.search(r"\b(cormorant|bodoni|cinzel|prata|italiana|rozha|yeseva|chonburi|castoro titling)\b", name, re.I))
+        is_display_serif = bool(re.search(
+            r"\b(cormorant|bodoni|cinzel|prata|italiana|rozha|yeseva|chonburi|castoro|instrument serif|young serif|dm serif)\b",
+            name, re.I
+        ))
         can_body = (
             not is_display_serif
-            and role_cat in ("sans", "serif", "slab")
+            and role_cat in ("sans", "serif")
             and 400 in upright_weights
             and any(w in upright_weights for w in (500, 600, 700))
-            and 4.0 <= width <= 7.2
-            and 4.0 <= thickness <= 6.2
-            and line_height <= 1.42
-        )
-        can_display = (
-            role_cat != "mono"
-            and (max_w >= 600 or role_cat in ("serif", "slab", "display"))
-            and (weight_span >= 0.25 or role_cat in ("serif", "display"))
+            and 4.2 <= width <= 6.8
+            and 4.0 <= thickness <= 6.0
+            and line_height <= 1.40
         )
         can_mono = role_cat == "mono" and 400 in upright_weights
+        disp_voice = classify_display_voice(name, role_cat, width_norm, expressiveness, axes)
+        can_display = disp_voice is not None
 
         if not (can_body or can_display or can_mono):
             continue
@@ -166,8 +222,10 @@ def build_google_fonts() -> list[dict]:
             "provider": "google",
             "slug": name.replace(" ", "+"),
             "category": role_cat,
+            "display_voice": disp_voice,
             "fallback": "monospace" if can_mono else ("serif" if serifness >= 0.6 else "sans-serif"),
             "weights": upright_weights,
+            "woff2_files": {},
             "has_italic": 400 in italic_weights,
             "variable_axes": axes,
             "can_body": can_body,
@@ -192,9 +250,14 @@ def build_fontshare() -> list[dict]:
     for f in families:
         name = (f.get("name") or "").strip()
         slug = (f.get("slug") or "").strip()
-        if not name or not slug or name.lower() in QUARANTINED_FONTS:
+        low = name.lower()
+        if not name or not slug or low in QUARANTINED_FONTS:
             continue
         if f.get("script") != "latin":
+            continue
+        # CRITICAL: Require Central European / Slovene diacritic coverage
+        langs = f.get("languages") or ""
+        if "Slovene" not in langs or "Czech" not in langs:
             continue
         raw_cat = f.get("category") or ""
         if any(bad in raw_cat for bad in ("Handwritten", "Script", "Blackletter")):
@@ -203,26 +266,36 @@ def build_fontshare() -> list[dict]:
             continue
 
         styles = f.get("styles") or []
-        upright_weights = sorted({
-            int(s["weight"]["number"])
-            for s in styles
-            if not s.get("is_italic") and s.get("weight") and s["weight"].get("number")
-        })
-        italic_weights = sorted({
-            int(s["weight"]["number"])
-            for s in styles
-            if s.get("is_italic") and s.get("weight") and s["weight"].get("number")
-        })
+        woff2_files: dict[str, str] = {}
+        upright_set: set[int] = set()
+        italic_set: set[int] = set()
+
+        for s in styles:
+            w_obj = s.get("weight") or {}
+            w_num = int(w_obj.get("number") or 0)
+            # Exclude Fontshare's `1` variable pseudo-weight entry so weights are strict CSS 100..900
+            if not (100 <= w_num <= 900):
+                continue
+            file_path = s.get("file") or ""
+            if not file_path:
+                continue
+            https_woff2 = ("https:" + file_path if file_path.startswith("//") else file_path) + ".woff2"
+            if s.get("is_italic"):
+                italic_set.add(w_num)
+            else:
+                upright_set.add(w_num)
+                woff2_files[str(w_num)] = https_woff2
+
+        upright_weights = sorted(upright_set)
         if not upright_weights:
             continue
 
-        # Extract optical properties from regular or default style
         default_style = next((s for s in styles if s.get("default")), styles[0])
         props = default_style.get("properties") or {}
         cap_h = float(props.get("cap_height") or 720.0)
         x_h = float(props.get("x_height") or 510.0)
         max_cw = float(props.get("max_char_width") or 1350.0)
-        x_ratio = x_h / max(cap_h, 1.0)  # typically 0.64 .. 0.78
+        x_ratio = x_h / max(cap_h, 1.0)
 
         if re.search(r"\b(mono|code|tabular)\b", name, re.IGNORECASE):
             role_cat = "mono"
@@ -230,9 +303,6 @@ def build_fontshare() -> list[dict]:
         elif "Slab" in raw_cat:
             role_cat = "slab"
             serifness = 0.6
-        elif "Serif" in raw_cat and "Display" in raw_cat:
-            role_cat = "serif"
-            serifness = 1.0
         elif "Serif" in raw_cat:
             role_cat = "serif"
             serifness = 1.0
@@ -245,33 +315,39 @@ def build_fontshare() -> list[dict]:
 
         width_norm = clamp01((max_cw - 950.0) / 900.0)
         expressiveness = clamp01(
-            (0.55 if "Display" in raw_cat else 0.25 if serifness >= 0.6 else 0.18)
+            (0.55 if "Display" in raw_cat else 0.32 if serifness >= 0.6 else 0.22)
             + 0.25 * abs(x_ratio - 0.71) * 4.0
         )
 
+        axes = [a.get("tag") for a in (f.get("axes") or []) if isinstance(a, dict) and a.get("tag")]
         can_mono = role_cat == "mono" and 400 in upright_weights
         can_body = (
-            role_cat in ("sans", "serif", "slab")
+            role_cat in ("sans", "serif")
             and "Display" not in raw_cat
             and 400 in upright_weights
             and len(upright_weights) >= 4
-            and 0.64 <= x_ratio <= 0.79
+            and 0.65 <= x_ratio <= 0.78
         )
-        can_display = (
-            role_cat != "mono"
-            and len(upright_weights) >= 1
-            and (max(upright_weights) >= 500 or "Display" in raw_cat or serifness >= 0.6)
-        )
+        disp_voice = classify_display_voice(name, role_cat, width_norm, expressiveness, axes)
+        if disp_voice is None and role_cat != "mono" and low not in BODY_ONLY_WORKHORSES:
+            # Studio Fontshare releases that aren't generic Google mirrors earn studio/architectural voice
+            disp_voice = "editorial_serif" if serifness >= 0.8 else "architectural_display"
+        can_display = disp_voice is not None
+
+        if not (can_body or can_display or can_mono):
+            continue
 
         records.append({
             "family": name,
             "provider": "fontshare",
             "slug": slug,
             "category": role_cat,
+            "display_voice": disp_voice,
             "fallback": "monospace" if can_mono else ("serif" if serifness >= 0.6 else "sans-serif"),
             "weights": upright_weights,
-            "has_italic": 400 in italic_weights,
-            "variable_axes": [a.get("tag") for a in (f.get("axes") or []) if isinstance(a, dict) and a.get("tag")],
+            "woff2_files": woff2_files,
+            "has_italic": 400 in italic_set,
+            "variable_axes": axes,
             "can_body": can_body,
             "can_display": can_display,
             "can_mono": can_mono,
@@ -290,31 +366,34 @@ def main() -> None:
     gf = build_google_fonts()
     fs = build_fontshare()
 
-    # Deduplicate preferring Fontshare studio releases if names collide
-    seen = set()
-    merged = []
-    for item in fs + gf:
-        key = item["family"].lower()
-        if key not in seen:
-            seen.add(key)
-            merged.append(item)
+    # Prefer Google Fonts when a family is mirrored on both (e.g. Lora, Archivo, Work Sans) because GF serves subsetted woff2
+    gf_names = {x["family"].lower() for x in gf}
+    merged = [x for x in fs if x["family"].lower() not in gf_names] + gf
+
+    voices = {}
+    for x in merged:
+        v = x.get("display_voice")
+        if v:
+            voices[v] = voices.get(v, 0) + 1
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     summary = {
         "total": len(merged),
-        "fontshare_count": sum(1 for x in merged if x["provider"] == "fontshare"),
-        "google_count": sum(1 for x in merged if x["provider"] == "google"),
+        "fontshare_studio_exclusive": sum(1 for x in merged if x["provider"] == "fontshare"),
+        "google_latin_ext": sum(1 for x in merged if x["provider"] == "google"),
+        "display_voices": voices,
         "display_capable": sum(1 for x in merged if x["can_display"]),
         "body_capable": sum(1 for x in merged if x["can_body"]),
         "mono_capable": sum(1 for x in merged if x["can_mono"]),
         "quarantined_cliches": sorted(QUARANTINED_FONTS),
+        "body_only_workhorses": sorted(BODY_ONLY_WORKHORSES),
         "typefaces": merged,
     }
     OUT_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(
-        f"Compiled {summary['total']} real typefaces "
-        f"(Fontshare: {summary['fontshare_count']}, Google: {summary['google_count']}) -> {OUT_PATH}\n"
-        f"Roles: display={summary['display_capable']}, body={summary['body_capable']}, mono={summary['mono_capable']}"
+        f"Compiled {summary['total']} latin-ext verified typefaces "
+        f"(Fontshare Studio: {summary['fontshare_studio_exclusive']}, Google: {summary['google_latin_ext']})\n"
+        f"Display voices: {voices} | Body: {summary['body_capable']} | Mono: {summary['mono_capable']}"
     )
 
 

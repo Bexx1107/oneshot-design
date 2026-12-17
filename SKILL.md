@@ -3,87 +3,88 @@ name: oneshot-design
 description: >
   Preset-free parametric web design, art direction, and deterministic anti-slop
   auditing skill. Use whenever creating websites, landing pages, portfolios, or
-  web apps—especially from rough prompts. Replaces named aesthetic presets with
-  continuous 12-axis OKLCH color math, metric-matched pairing across 400+ real
-  Google Fonts & Fontshare typefaces, 2x2 domain-tension matrices, orthogonal
-  functional entry/navigation constraints, and a hard HTML/CSS slop & DOM-clone linter.
+  web apps. Synthesizes 4 genuinely distinct Materiality, OKLCH Atmosphere, &
+  Typographic Worlds (with `file://`-safe direct HTTPS WOFF2 `@font-face` rules
+  and verified `latin-ext` č/š/ž glyphs) and enforces a hard HTML/CSS linter
+  blocking broken grids, system-font fallbacks, `01/02/03` wireframe monotony,
+  and AI slop.
 ---
 
-# Preset-Free Anti-Slop Web Design System
+# oneshot-design — Preset-Free Parametric Web Design System
 
-Never build a generic centered-hero + 3-feature-card + purple-gradient template (**1st-order AI slop**).
-Never swap in pre-baked "indie AI presets" like `Fraunces`/`Playfair`/`Space Grotesk` on `#FAF7F2` beige or random retro/brutalist costumes (**2nd-order AI slop**).
-Never guess tokens or reuse one HTML skeleton across options—drive every build through `scripts/diverge.py`.
+Never build generic centered-hero + 3-card + purple-gradient templates (**1st-order slop**).
+Never swap in pre-baked named styles or build 4 flat gray `1px` wireframe tables with `01 / 02 / 03` monospace labels (**2nd-order / wireframe slop**).
+Never invent broken layout gimmicks (ragged unfilled CSS grids, colliding borders, or 4 random boxes floating in viewport corners).
 
-> **Python invocation:** Use `python3 scripts/diverge.py ...` on macOS/Linux or `python scripts/diverge.py ...` on Windows (run from this skill's root directory, or pass its absolute path).
+> **Python invocation:** Run `python3 scripts/diverge.py ...` (macOS/Linux) or `python scripts/diverge.py ...` (Windows) from this skill's directory (or pass its absolute path).
 
 ---
 
 ## Workflow (Follow Strictly in Order)
 
-### Step 1: Parametric Divergence & Domain Tension Matrix (Do NOT build the full site yet)
-1. Synthesize 4 maximally distant, preset-free design contracts from continuous $[0, 1]^{12}$ parameter space:
+### Step 1: Parametric Synthesis & Domain Tension Brief (Do NOT build full pages yet)
+1. Synthesize 4 maximally distant contracts across continuous $[0, 1]^{12}$ space:
    ```bash
    python scripts/diverge.py diverge "<user prompt>"
    ```
-   Each of the 4 contracts is computed mathematically on the fly (zero lookup presets):
-   - **Procedural OKLCH Palette:** Tinted neutrals via parabolic chroma scaling + lightness-linked hue shifting, pre-verified for WCAG contrast (`--surface`, `--surface-alt`, `--ink`, `--ink-muted`, `--hairline`, `--accent`, `--accent-ink`).
-   - **Metric-Paired Typography:** Distinct `Display` + `Body` + `Mono` triad selected from 400+ real Fontshare & Google Fonts optical metrics with exact valid `<link>` URLs and multi-session cooldown.
-   - **Mutually Exclusive Structural Tuple:** Every preview receives a unique `(entry_mode, navigation_topology, separation_law, grid_template_desktop)` combination.
+   Every run synthesizes **4 orthogonal Materiality, Color Atmosphere, & Typographic Worlds**:
+   - **`atmospheric-depth-showcase`**: Rich dark mineral ground, ambient radial lighting (`--ambient-glow`), multi-layer `box-shadow` elevation + `inset 0 1px 0` specular rim, tactile rounded controls (`12px–16px`), `studio_grotesque` display voice, and an interactive elevated product/domain stage.
+   - **`warm-editorial-publication`**: Authentic warm tinted paper (`C >= 0.020`, never cold gray), oversized `editorial_serif` headline, flowing asymmetric prose + pull-quote or captioned figure, underlined inline editorial CTAs, and **zero** rectangular card boxes or monospace UI chrome.
+   - **`bold-chromatic-poster`**: Confident saturated color-blocked planes, `architectural_display` typography, custom multi-element illustrative/geometric SVG visual centerpiece, and high-contrast pill/bold action buttons.
+   - **`precision-workbench-utility`**: Crisp luminous daylight workspace with an immediate working interactive tool/filter/configurator above the fold inside a **100%-row-aligned** grid (`padding >= 1.5rem`). *(This is the **ONLY** direction of the 4 permitted to use `--font-mono` UI labels or `01 / 02` tabular indices.)*
 
-2. **Before writing any HTML**, write down a concise **Domain Tension Brief** for the user's specific subject:
-   - **Quarantine Typicality:** List 5 predictable website tropes for *this exact industry* (both corporate templates and trendy redesign clichés) and ban all 5.
-   - **2×2 Domain Tension Matrix:** Identify two real strategic tensions *inside* the subject matter (`Axis X: Pole A <-> Pole B`, `Axis Y: Pole C <-> Pole D`). Assign `Concept 1..4` to the 4 quadrants, anchoring each to a **real-world non-web physical or historical information artifact native to that domain** (translate its *information mechanics*—how it structures hierarchy, specs, indices, or controls—never literal clipart or skeuomorphic cosplay).
+2. Write a short **Domain Tension Brief** (`BRIEF.md` or inline note) before coding:
+   - List 5 predictable website clichés for *this exact subject* and ban them.
+   - Define a **2×2 Domain Tension Matrix** (`Axis X` × `Axis Y` native to the subject matter) mapping Directions `1..4` to the 4 quadrants.
 
 ---
 
-### Step 2: Build 4 Genuinely Distinct Standalone Previews + Switcher
-Create **4 separate, self-contained HTML files** (`preview-1.html`, `preview-2.html`, `preview-3.html`, `preview-4.html`) in a scratch or preview folder, then generate the live comparison shell:
+### Step 2: Build 4 Focused, High-Craft 1-Screen Prototypes (`<= 340` Lines Each)
+Create **4 standalone files** (`preview-1.html` .. `preview-4.html`) and generate the switcher shell:
 ```bash
 python scripts/diverge.py switcher --out <preview_dir>
 ```
-Follow these rules verbatim for every preview:
-- **Zero DOM Cloning:** Never write one HTML layout and swap `:root` CSS variables 4 times. Each file must implement its own assigned `entry_mode`:
-  - `live-utility-first`: **No marketing hero.** The first viewport *is* a working interactive domain tool, filterable index, calculator, schedule, or playable inspector.
-  - `editorial-argument-lead`: Sharp domain thesis paired immediately above the fold with verifiable proof, annotated specs, or primary data.
-  - `focal-canvas-hud`: 70%–85% viewport interactive custom SVG schematic/diagram/specimen stage with peripheral HUD controls.
-  - `split-ledger-matrix`: Asymmetric proportional split pairing identity/offer against a dense interactive structured ledger.
-- **Obey Assigned Navigation & Separation Laws:** Implement the exact assigned `navigation_topology` (`vertical-index-rail`, `perimeter-corner-anchors`, `bottom-command-dock`, or `dense-masthead-strip`) and `separation_law` (`hairline-ledger`, `tonal-surface-planes`, `active-negative-space`, or `machined-compound-cells`).
-- **Paste Exact Font Links & `:root` Block:** Use the synthesized `html_link_tags` and `css_root_block` verbatim.
-- **Real Domain Copy & Working Controls:** Write domain-accurate data, numbers, and copy. Zero `"Supercharge"`, `"Elevate"`, `"Unleash"`, `"Seamless"`, `"Next-generation"`, `"Welcome to"`, `✨`, or Lorem Ipsum.
+**Mandatory Craft & Integrity Rules:**
+1. **Focused Scope (`100svh–140svh`, `<= 340` lines per preview):** Spend 100% of your craft budget making each preview's hero + primary interactive centerpiece look like a **finished studio design**—never write 450-line rushed multi-section pages with broken below-the-fold Tetris grids.
+2. **Verbatim Font & Token Loading (`file://`-Safe):** Paste `html_link_tags` into `<head>` AND paste `css_setup_block` (which contains direct `https://cdn.fontshare.com/...woff2` `@font-face` rules + `:root` tokens) verbatim into `<style>`. **Never** replace `@font-face` blocks with `<link href="https://api.fontshare.com/...">` (which serves protocol-relative `//` URLs that fail on `file://` and drop back to Arial/Times New Roman!).
+3. **Rock-Solid Spatial & Grid Hygiene (Zero Broken Layouts):**
+   - Every CSS Grid row must be cleanly occupied with aligned heights—**never** leave ragged half-empty holes or dangling boxes.
+   - Every bordered or tinted container must have `padding >= var(--space-cell)` (`1.5rem–2.5rem`).
+   - Section headings must have `>= 1.25rem` spacing from adjacent containers—never touch borders.
+4. **Strict Visual DNA Separation:** Follow each direction's `strict_bans` verbatim. At most **1** preview may use `01 / 02 / 03` numbering or `--font-mono` UI chrome.
+5. **Universal Motion & Optical Floor:**
+   - Animate explicit `transform`, `opacity`, `background-color`, `color`, `border-color` using `var(--ease-out)` and `var(--duration-fast)` / `var(--duration-ui)` (`120ms–240ms`). Never `transition: all`, never `ease-in`, always include `@media (prefers-reduced-motion: reduce)`.
+   - `text-wrap: balance` on headings, `text-wrap: pretty` on body prose, `44×44px` minimum touch targets, `:focus-visible` outlines, and `overflow-x: clip`.
 
 ---
 
-### Step 3: Universal Motion & UI Craft Floor ("Polish to a Point")
-Apply engineering polish across all 4 previews without flattening their distinct aesthetics:
-- **Motion Physics:** Animate `transform` and `opacity` (plus explicit `color`/`background-color`/`border-color`) using `var(--ease-out)` and `var(--duration-fast)` / `var(--duration-ui)` (`90ms–260ms`). **Never** use `transition: all`, **never** use `ease-in` on entrances, **never** scale popovers from `0` (use `0.96` + origin-aware `transform-origin`), and **always** include `@media (prefers-reduced-motion: reduce)`.
-- **Optical Typography:** Apply `text-wrap: balance` on display headings, `text-wrap: pretty` on body copy, `font-variant-numeric: tabular-nums` on all indices/prices/metrics/tables, and `-webkit-font-smoothing: antialiased` on dark grounds.
-- **Tactile & Accessible Controls:** Minimum `44×44px` hit areas on touch controls, explicit `:focus-visible` outlines using `var(--accent)`, subtle `:active` press response, `@media (hover: hover)` guards on hover reveals, and `overflow-x: clip`.
-- **Do NOT homogenize style:** Do not force drop shadows onto `hairline-ledger` or `tonal-surface-planes`, and do not round corners when `--radius: 0px`.
-
----
-
-### Step 4: Deterministic Slop & Divergence Gate (Mandatory Before Presenting)
-Run the auditor across all 4 previews before showing anything to the user:
+### Step 3: Mandatory Deterministic Audit Gate (Before Showing User)
+Run `audit` across all 4 previews together:
 ```bash
 python scripts/diverge.py audit <preview_dir>/preview-1.html <preview_dir>/preview-2.html <preview_dir>/preview-3.html <preview_dir>/preview-4.html
 ```
-- The auditor deterministically fails (`exit code 1`) on quarantined cliché fonts, banned AI marketing phrases, `repeat(3, 1fr)` / `grid-cols-3` equal card rows, `background-clip: text` gradient headlines, pill badges above `<h1>`, decorative blur blobs (`>= 48px`), `transition: all`, `ease-in`, sluggish transitions (`> 450ms`), missing `prefers-reduced-motion`, font collisions, single-polarity palettes, or cloned DOM skeletons.
-- Fix every reported error and re-run `audit` until `"overall_passed": true`.
-- Present `compare-previews.html` (plus a 1-line summary of each quadrant's strategic bet) and ask:
-  > *"Which quadrant feels closest? You can pick one (`2`), combine cues (`2's layout, warmer`), kill directions (`kill 1 and 4`), or pull another 4."*
+`audit` hard-fails (`exit code 1`) on:
+- Broken `file://` Fontshare `<link>`s or protocol-relative `url('//...')`
+- Quarantined cliché/system-clone fonts or bland body workhorses (`Lora`, `Archivo`, etc.) used as `--font-display`
+- Shared `01 / 02 / 03` numbered-list clichés or `--font-mono` overuse across `> 1` preview
+- Dead-gray surface clustering (`#E7E5E5` / `#F4F5F5`), perceptual color collisions (`dE_OKLab < 0.072`), flat wireframe monotony (missing `box-shadow` depth), or uniform `--radius`
+- Preview bloat (`> 340` lines), 4-corner HUD box gimmicks, `repeat(3, 1fr)` / `grid-cols-3` cards, pill badges above `<h1>`, gradient-clipped headlines, AI buzzwords/`✨`, `transition: all`, `ease-in`, missing `prefers-reduced-motion`, or cloned DOM trees
+
+Fix every reported error and re-run `audit` until `"overall_passed": true`. Then present `compare-previews.html` and ask the user which direction (`1`–`4`) to take forward or steer.
 
 ---
 
-### Step 5: Record Taste Memory, Compile & Build Full Site
-1. When the user reacts, update continuous contextual taste weights:
+### Step 4: Steer, Compile & Build the Full Website
+1. Log user feedback into continuous taste memory:
    ```bash
-   python scripts/diverge.py feedback --liked "<indices>" --disliked "<indices>" --note "<user reaction>"
+   python scripts/diverge.py feedback --liked "<indices>" --disliked "<indices>" --note "<user note>"
    ```
-2. Once a winning direction (`1`–`4`) is chosen, compile its locked engineering contract:
+2. Compile the winning direction (`1`–`4`):
    ```bash
    python scripts/diverge.py compile <choice>
    ```
-3. Build the complete multi-section website or application:
-   - Carry the chosen `separation_law`, `navigation_topology`, asymmetric `--grid-main` proportions, and domain artifact mechanics through **every lower section**—never regress into symmetric 3-card feature rows or generic pricing boxes below the fold.
-4. Run `python scripts/diverge.py audit <final_html_files...>` and verify rendered layout at desktop (`1440×900`) and mobile (`390×844`) before finishing.
+3. Build the complete multi-section site/application preserving the chosen `materiality_world`, non-breaking proportional grid rhythm, `file://`-safe `@font-face` rules, and craft floor across every section.
+4. Audit the finished build with `--full-site` and visually inspect at `1440×900` and `390×844`:
+   ```bash
+   python scripts/diverge.py audit --full-site <final_html_files...>
+   ```

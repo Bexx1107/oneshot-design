@@ -1,14 +1,19 @@
 ﻿#!/usr/bin/env python3
 """
-Preset-Free Parametric Design Synthesis & Deterministic Anti-Slop Auditor.
+Preset-Free Parametric Design Synthesis & Deterministic Anti-Slop Auditor (v2).
 Zero external dependencies (Python 3.10+ stdlib only).
 
-Commands:
-  diverge "<prompt>" [--domain <domain>] [--seed <int>]
-  feedback --liked <1..4> --disliked <1..4> [--note "<text>"]
-  compile <1..4>
-  switcher --out <dir>
-  audit <html_file_1> [<html_file_2> ...] [--allow-font "<Font Name>"]
+Fixes empirical failure modes observed in real LLM evaluations:
+  1. Emits explicit `https://cdn.fontshare.com/...woff2` @font-face rules (never protocol-relative
+     `//cdn.fontshare.com` via api.fontshare.com/v2/css, which fails on local `file://` previews
+     and falls back to system Arial / Times New Roman).
+  2. Guarantees `latin-ext` glyph support (Slovene/Croatian/Czech/Polish/German č, š, ž, ć, đ)
+     and blocks bland body workhorses (Lora, Archivo, etc.) from hero Display slots.
+  3. Eliminates washed-out dead-gray backgrounds (#E7E5E5 / #F4F5F5) and forces 4 genuinely
+     distinct Materiality, Atmosphere, & Typographic Worlds—banning >1 preview from using
+     `01 / 02 / 03` numbered lists, monospace UI eyebrows, or flat 1px wireframe boxes.
+  4. Keeps 4-way previews tightly scoped (1–1.4 viewports, <= 340 lines) with non-breaking CSS
+     grid geometry so models spend 100% of their craft budget on finished design quality.
 """
 
 from __future__ import annotations
@@ -29,147 +34,131 @@ TYPEFACES_PATH = BASE_DIR / "data" / "typefaces.json"
 TASTE_PATH = BASE_DIR / "taste.json"
 SESSION_PATH = BASE_DIR / ".last_session.json"
 
-# 12 continuous parametric axes in [0, 1]^12 — NO discrete style table exists.
+# 12 continuous parametric axes in [0, 1]^12
 AXES = [
-    "surface_lightness",     # 0 = deep dark ground -> 1 = high-key tinted light ground
-    "hue_angle",             # 0..1 -> 0..360 deg base OKLCH hue
-    "chroma_energy",         # 0 = mineral/achromatic -> 1 = high chromatic saturation
-    "harmony_offset",        # 0 = monochrome, ~0.3 = analogous, ~0.65 = split, ~1.0 = complementary
-    "serif_tension",         # 0 = pure grotesque/tech sans -> 0.5 = contrast pair -> 1 = full serif
-    "type_scale_contrast",   # 0 = compact technical 1.20 ratio -> 1 = dramatic poster 1.80 ratio
-    "spatial_density",       # 0 = expansive active negative space -> 1 = dense archival/instrument
-    "edge_sharpness",        # 0 = tactile 10px radius -> 1 = razor 0px architectural cut
-    "grid_asymmetry",        # 0 = balanced compound grid -> 1 = extreme off-center asymmetric ratio
-    "type_expressiveness",   # 0 = restrained workhorse -> 1 = high-character display geometry
-    "motion_stiffness",      # 0 = silky long-tail decel -> 1 = crisp zero-overshoot mechanical snap
-    "tactile_grain",         # 0 = pure matte plane -> 1 = subtle physical grain / rule texture
+    "surface_lightness",
+    "hue_angle",
+    "chroma_energy",
+    "harmony_offset",
+    "serif_tension",
+    "type_scale_contrast",
+    "spatial_density",
+    "edge_sharpness",
+    "grid_asymmetry",
+    "type_expressiveness",
+    "motion_stiffness",
+    "tactile_grain",
 ]
 
-# Mutually exclusive functional above-the-fold entry modes (CHI 2020 Scout constraint approach)
-ENTRY_MODES = [
+# 4 Mutually Exclusive Materiality & Visual Worlds (Tokens remain 100% parametrically synthesized,
+# while component vocabulary & surface physics are strictly separated so 4 previews never share DNA).
+MATERIALITY_WORLDS = [
     {
-        "id": "live-utility-first",
-        "title": "Immediate Working Artifact (Zero Marketing Hero)",
-        "directive": (
-            "Eliminate the traditional marketing hero banner completely. Above the fold IS a working, "
-            "interactive domain tool, filterable live directory/index, interactive calculator, booking/spec "
-            "matrix, or playable product inspector with real domain records. Brand thesis sits compactly in "
-            "a secondary rail or header bar—never a big centered pitch + CTA."
+        "id": "atmospheric-depth-showcase",
+        "title": "Crafted Tactile Product Stage (Depth, Lighting & Physical Elevation)",
+        "atmosphere_mode": "deep_dark",
+        "display_voice": "studio_grotesque",
+        "radius_choices": ["12px", "14px", "16px"],
+        "nav_pattern": (
+            "Clean minimal top header or floating translucent pill bar (`backdrop-filter: blur(12px)`, "
+            "subtle 1px inner border) with brand lockup, 3 concise links, and 1 tactile primary CTA."
         ),
-        "required_interactive": "working filter/calculator/configurator/table/inspector in the first viewport",
+        "composition_directive": (
+            "Build a rich, layered dark-mode product showcase with real physical depth: subtle ambient radial "
+            "surface lighting (`--ambient-glow`), multi-layered card elevation (`--shadow-elevated` + "
+            "`inset 0 1px 0` top highlight), and an interactive live product/domain stage (e.g. interactive "
+            "app preview, live interactive demo widget, or stateful switcher) alongside a concise value thesis."
+        ),
+        "strict_bans": [
+            "NO `01 / 02 / 03` numbered rows or index prefixes anywhere.",
+            "NO raw `0px` flat wireframe tables or spreadsheet ledgers.",
+            "NO uppercase monospace section eyebrows above headings.",
+        ],
+        "allows_mono_chrome": False,
+        "requires_elevation_shadow": True,
     },
     {
-        "id": "editorial-argument-lead",
-        "title": "Asymmetric Thesis & Verifiable Proof Fold",
-        "directive": (
-            "Lead with a sharp, specific editorial claim or domain manifesto paired immediately above the fold "
-            "with hard evidence: an annotated data breakdown, real specification ledger, primary-source excerpt, "
-            "or live benchmark comparison. Zero stock photography, zero generic feature icons."
+        "id": "warm-editorial-publication",
+        "title": "Expressive Print / Essay Monograph (Warm Tinted Paper, Zero Boxes)",
+        "atmosphere_mode": "warm_paper",
+        "display_voice": "editorial_serif",
+        "radius_choices": ["0px"],
+        "nav_pattern": (
+            "Editorial publication masthead: clean typographic title + subtle issue/context line separated by "
+            "generous whitespace or a single delicate horizontal rule—no pill buttons in the header."
         ),
-        "required_interactive": "interactive evidence toggle, annotated spec row, or live comparison control",
+        "composition_directive": (
+            "Compose like an award-winning cultural magazine or book press (e.g. Stripe Press / Readymag): "
+            "oversized expressive serif display headline on warm tinted paper, asymmetric 2-column editorial "
+            "flow (`1.35fr 1fr` or `1fr 1.5fr`), fluid prose with a pull-quote or large framed visual figure "
+            "with an italic caption, and inline underlined editorial action links instead of boxy buttons."
+        ),
+        "strict_bans": [
+            "ZERO rectangular card boxes—do NOT wrap paragraphs or features in bordered rectangles.",
+            "ZERO monospace UI labels, telemetry bars, HUD boxes, or dashboard tabs.",
+            "ZERO `01 / 02 / 03` numbered list markers.",
+        ],
+        "allows_mono_chrome": False,
+        "requires_elevation_shadow": False,
     },
     {
-        "id": "focal-canvas-hud",
-        "title": "Dominant Interactive Stage (70%+ Viewport) + Peripheral HUD",
-        "directive": (
-            "Dedicate 70%-85% of the first viewport to a single custom interactive SVG schematic, spatial diagram, "
-            "interactive before/after frame, or live visual specimen native to the domain. Keep the center free "
-            "of stacked marketing copy; pin concise identity, coordinates/metadata, and action triggers to the "
-            "peripheral HUD edges."
+        "id": "bold-chromatic-poster",
+        "title": "Confident Chromatic Color-Field & Custom Visual Centerpiece",
+        "atmosphere_mode": "chromatic_field",
+        "display_voice": "architectural_display",
+        "radius_choices": ["8px", "24px", "999px"],
+        "nav_pattern": (
+            "Bold split header integrated directly onto the chromatic canvas (high-contrast brand wordmark left, "
+            "clean direct action trigger right—zero cluttered metadata)."
         ),
-        "required_interactive": "cursor/click-driven interactive SVG diagram, scrubbing slider, or spatial stage",
+        "composition_directive": (
+            "Lead with unmistakable color confidence and graphic scale: full-bleed chromatic color-blocked planes "
+            "(`--surface` paired with a contrasting `--surface-alt` zone), oversized architectural display typography, "
+            "a custom multi-element illustrative/geometric SVG visual centerpiece (NOT a gray box diagram!), "
+            "and bold high-contrast pill or rounded action buttons with crisp press feedback."
+        ),
+        "strict_bans": [
+            "NO washed-out neutral gray surfaces.",
+            "NO `1px` wireframe spec tables or tiny technical metadata rows.",
+            "NO `01 / 02 / 03` numbered rows or monospace eyebrows.",
+        ],
+        "allows_mono_chrome": False,
+        "requires_elevation_shadow": False,
     },
     {
-        "id": "split-ledger-matrix",
-        "title": "Dual-Polarity Proportional Split + Structured Ledger",
-        "directive": (
-            "Divide the viewport along an asymmetric proportional split (never 50/50 centered boxes): one pane "
-            "anchors the brand identity, concrete offer, and direct action; the opposing pane runs a dense, "
-            "scannable structured ledger (numbered rows, tabular specs, live schedule, or catalog index) that "
-            "updates or previews inline on interaction."
+        "id": "precision-workbench-utility",
+        "title": "Luminous Interactive Workbench (Immediate Working Tool Above the Fold)",
+        "atmosphere_mode": "crisp_daylight",
+        "display_voice": "humanist_craft",
+        "radius_choices": ["4px", "6px"],
+        "nav_pattern": (
+            "Clean left sidebar navigation rail (`210px` sticky) OR compact top workspace bar with live filter/state "
+            "controls integrated cleanly."
         ),
-        "required_interactive": "inline row selection/preview or live ledger sorting/filtering",
-    },
-]
-
-# Mutually exclusive navigation topologies so 4 previews never share navbar geometry
-NAV_TOPOLOGIES = [
-    {
-        "id": "vertical-index-rail",
-        "directive": (
-            "Sticky left or right vertical index rail (180px-230px wide on desktop; collapses to compact top drawer "
-            "on <768px) with numbered section anchors and live domain metadata. NO horizontal top navbar."
+        "composition_directive": (
+            "Skip marketing fluff—make the first screen a clean, genuinely useful interactive domain workbench "
+            "(live filterable explorer, interactive capability matrix, live configurator, or command/config builder). "
+            "Every grid row MUST be 100% filled with aligned cell heights and generous internal padding (`>= 1.5rem`)—"
+            "NEVER ragged misaligned Tetris boxes! (This is the ONLY preview allowed to use `--font-mono` badges or tabular indices.)"
         ),
-    },
-    {
-        "id": "perimeter-corner-anchors",
-        "directive": (
-            "4-corner viewport perimeter frame: brand mark top-left, live domain status/context top-right, "
-            "section index bottom-left, single sharp primary trigger bottom-right. NO full-width header bar."
-        ),
-    },
-    {
-        "id": "bottom-command-dock",
-        "directive": (
-            "Fixed bottom utility dock (compact, keyboard-accessible, anchored 16px-24px from bottom edge or "
-            "flush full-width bottom status bar), leaving the top edge of the viewport 100% open to content."
-        ),
-    },
-    {
-        "id": "dense-masthead-strip",
-        "directive": (
-            "Ultra-compact single-row editorial/technical masthead strip (36px-44px height) integrating real "
-            "domain telemetry (e.g. location/hours/edition/availability) inline with flat typographic links—"
-            "NEVER [Logo] --- [Centered Links] --- [Rounded Pill Button]."
-        ),
-    },
-]
-
-# Mutually exclusive container & separation laws (forbids 3-card grids in all 4)
-SEPARATION_LAWS = [
-    {
-        "id": "hairline-ledger",
-        "directive": (
-            "Separate content strictly with crisp 1px structural rules (--hairline) directly on --surface. "
-            "Zero floating cards, zero box-shadows, zero card-in-card nesting."
-        ),
-    },
-    {
-        "id": "tonal-surface-planes",
-        "directive": (
-            "Separate zones via full-bleed or asymmetric tonal plane shifts (--surface vs --surface-alt) "
-            "with zero visible border lines and zero drop shadows."
-        ),
-    },
-    {
-        "id": "active-negative-space",
-        "directive": (
-            "Separate groups purely through generous active whitespace (35%+ open canvas), strict baseline "
-            "alignment shifts, and typographic scale contrast—no card boxes and minimal divider lines."
-        ),
-    },
-    {
-        "id": "machined-compound-cells",
-        "directive": (
-            "Use tight 1px bordered architectural cells (--surface-alt / --hairline) arranged in uneven "
-            "compound column spans (e.g. 2:5 or 1:3:2)—never uniform equal-width card rows."
-        ),
+        "strict_bans": [
+            "NEVER build ragged unfilled CSS grid rows where neighboring cells dangle at uneven heights.",
+            "NEVER cram text closer than `1.25rem` to a border.",
+        ],
+        "allows_mono_chrome": True,
+        "requires_elevation_shadow": False,
     },
 ]
 
-# Compound proportional desktop grid ratios (Josef Muller-Brockmann modular proportions)
-COMPOUND_GRIDS = [
-    ("1fr 1.618fr", "Golden asymmetric split (1 : 1.618)"),
-    ("1.618fr 1fr", "Reverse golden split (1.618 : 1)"),
-    ("220px minmax(0, 1fr) 320px", "Fixed index rail + fluid stage + spec column"),
-    ("minmax(0, 2fr) minmax(0, 3fr) minmax(0, 5fr)", "Progressive Fibonacci 2 : 3 : 5 columns"),
-    ("minmax(0, 5fr) minmax(0, 2fr)", "Dominant 71% stage + 29% narrow rail (5 : 2)"),
-    ("minmax(0, 3fr) minmax(0, 7fr)", "30% thesis column + 70% working ledger (3 : 7)"),
-    ("minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr)", "Asymmetric triptych (1 : 3 : 2)"),
-    ("minmax(0, 4fr) 1px minmax(0, 5fr)", "Hairline-divided 4 : 5 dual tension pane"),
+# Clean, non-breaking desktop grid proportions (every option naturally aligns without Tetris holes)
+CLEAN_PROPORTIONAL_GRIDS = [
+    ("minmax(0, 1.15fr) minmax(0, 0.85fr)", "Balanced asymmetric 58 / 42 two-column stage"),
+    ("minmax(0, 0.82fr) minmax(0, 1.18fr)", "41% narrative lead + 59% interactive showcase"),
+    ("minmax(0, 1.45fr) minmax(0, 1fr)", "60% editorial/visual canvas + 40% structured column"),
+    ("220px minmax(0, 1fr)", "Sticky 220px navigation rail + fluid workspace stage"),
+    ("minmax(0, 1fr) minmax(0, 1.35fr)", "42% thesis & controls + 58% live artifact"),
 ]
 
-# Banned LLM marketing copy phrases enforced by `audit`
 BANNED_SLOP_PHRASES = [
     "supercharge your",
     "elevate your",
@@ -192,8 +181,7 @@ BANNED_SLOP_PHRASES = [
 
 
 # ---------------------------------------------------------------------------
-# Perceptual Color Science: OKLCH -> OKLab -> Linear sRGB -> Gamut-Clamped Hex
-# (Bjorn Ottosson's exact equations + Matthew Strom's parabolic chroma & hue shift)
+# Perceptual Color Science: OKLCH <-> OKLab -> Gamut-Clamped sRGB + WCAG
 # ---------------------------------------------------------------------------
 
 def _oklab_to_linear_srgb(L: float, a: float, b: float) -> tuple[float, float, float]:
@@ -220,11 +208,7 @@ def _linear_to_srgb_channel(c: float) -> float:
     return 12.92 * c if c <= 0.0031308 else 1.055 * (c ** (1.0 / 2.4)) - 0.055
 
 
-def oklch_to_gamut_srgb(L: float, C: float, H_deg: float) -> tuple[str, str, tuple[float, float, float]]:
-    """
-    Converts (L, C, H_deg) to an in-gamut sRGB hex color + CSS oklch() string
-    by binary-searching maximum in-gamut chroma while preserving exact L and H.
-    """
+def oklch_to_gamut_srgb(L: float, C: float, H_deg: float) -> tuple[str, str, tuple[float, float, float], float]:
     L = max(0.0, min(1.0, L))
     H_rad = math.radians(H_deg % 360.0)
     cos_h, sin_h = math.cos(H_rad), math.sin(H_rad)
@@ -251,7 +235,7 @@ def oklch_to_gamut_srgb(L: float, C: float, H_deg: float) -> tuple[str, str, tup
     b8 = round(_linear_to_srgb_channel(b_lin) * 255)
     hex_str = f"#{r8:02X}{g8:02X}{b8:02X}"
     oklch_str = f"oklch({L:.3f} {C_clamped:.4f} {(H_deg % 360.0):.1f})"
-    return hex_str, oklch_str, (r_lin, g_lin, b_lin)
+    return hex_str, oklch_str, (r_lin, g_lin, b_lin), C_clamped
 
 
 def relative_luminance(rgb_lin: tuple[float, float, float]) -> float:
@@ -260,114 +244,133 @@ def relative_luminance(rgb_lin: tuple[float, float, float]) -> float:
 
 def wcag_contrast(rgb1: tuple[float, float, float], rgb2: tuple[float, float, float]) -> float:
     y1, y2 = relative_luminance(rgb1), relative_luminance(rgb2)
-    lighter, darker = max(y1, y2), min(y1, y2)
-    return (lighter + 0.05) / (darker + 0.05)
+    return (max(y1, y2) + 0.05) / (min(y1, y2) + 0.05)
 
 
-def parabolic_chroma(L: float, c_peak: float) -> float:
-    """Matthew Strom's parabolic chroma curve: peaks at mid-lightness, tapers cleanly at extremes."""
-    n = max(0.02, min(0.98, L))
-    return c_peak * (-4.0 * n * n + 4.0 * n)
-
-
-def synthesize_palette(vec: list[float]) -> dict:
+def synthesize_atmosphere_palette(vec: list[float], atmosphere_mode: str) -> dict:
     """
-    Synthesizes a complete, guaranteed-accessible perceptual color system directly from
-    continuous vector coordinates (surface_lightness, hue_angle, chroma_energy, harmony_offset).
+    Synthesizes a guaranteed-accessible, rich OKLCH palette for one of the 4 distinct
+    atmosphere modes (`deep_dark`, `warm_paper`, `chromatic_field`, `crisp_daylight`)
+    so 4 previews NEVER collapse into 3 washed-out concrete grays (#E7E5E5 / #F4F5F5).
     """
     v_light, v_hue, v_chroma, v_harmony = vec[0], vec[1], vec[2], vec[3]
-    base_hue = (v_hue * 360.0) % 360.0
+    raw_hue = (v_hue * 360.0) % 360.0
 
-    # Map v_light to dark or light polarity while avoiding low-contrast mid-gray mud
-    is_dark = v_light < 0.42
-    if is_dark:
-        t = v_light / 0.42
-        L_surf = 0.135 + 0.095 * t             # 0.135 .. 0.230 (rich deep ink/mineral darks, never #000)
+    if atmosphere_mode == "deep_dark":
+        is_dark = True
+        base_hue = raw_hue
+        L_surf = 0.135 + 0.045 * v_light
+        C_surf = 0.012 + 0.024 * v_chroma
         L_alt = L_surf + 0.048
-        L_elev = L_surf + 0.092
-        L_ink = 0.945 - 0.025 * (1.0 - t)
-        L_muted = 0.715 + 0.035 * t
-        L_hair = L_surf + 0.135
-    else:
-        t = (v_light - 0.42) / 0.58
-        L_surf = 0.885 + 0.098 * t             # 0.885 .. 0.983 (tinted paper/stone/chalk, never sterile #FFF)
-        L_alt = L_surf - 0.048
-        L_elev = min(0.992, L_surf + 0.015)
-        L_ink = 0.145 + 0.045 * (1.0 - t)
-        L_muted = 0.435 - 0.035 * (1.0 - t)
-        L_hair = L_surf - 0.135
+        L_elev = L_surf + 0.088
+        L_ink = 0.955
+        L_muted = 0.735
+        L_hair = L_surf + 0.130
 
-    # Neutral tint chroma (tinted neutrals via Strom's parabola + lightness-linked hue shift)
-    neutral_c_peak = 0.004 + 0.052 * (v_chroma ** 1.35)
-    hue_shift = 7.5  # degrees of perceptual warmth/coolness shift across lightness scale
+    elif atmosphere_mode == "warm_paper":
+        is_dark = False
+        # Constrain paper ground to authentic warm parchment/sand/terracotta-cream hues (42..92 deg)
+        base_hue = 44.0 + (v_hue * 48.0)
+        L_surf = 0.932 + 0.032 * v_light
+        C_surf = 0.020 + 0.022 * (0.35 + 0.65 * v_chroma)  # Guaranteed warm paper chroma, NEVER gray!
+        L_alt = L_surf - 0.052
+        L_elev = min(0.988, L_surf + 0.022)
+        L_ink = 0.165
+        L_muted = 0.420
+        L_hair = L_surf - 0.125
 
-    def neutral_at(L_val: float) -> tuple[str, str, tuple[float, float, float]]:
-        h = (base_hue + hue_shift * (1.0 - L_val)) % 360.0
-        c = parabolic_chroma(L_val, neutral_c_peak)
-        return oklch_to_gamut_srgb(L_val, c, h)
+    elif atmosphere_mode == "chromatic_field":
+        # Either deep saturated jewel/mineral ground OR bold chromatic daylight poster ground
+        is_dark = v_light < 0.52
+        base_hue = raw_hue
+        if 258.0 <= base_hue <= 302.0:
+            base_hue = (base_hue + 62.0) % 360.0
+        if is_dark:
+            L_surf = 0.215 + 0.065 * (v_light / 0.52)
+            C_surf = 0.055 + 0.055 * (0.4 + 0.6 * v_chroma)
+            L_alt = L_surf - 0.055
+            L_elev = L_surf + 0.065
+            L_ink = 0.962
+            L_muted = 0.775
+            L_hair = L_surf + 0.135
+        else:
+            L_surf = 0.875 + 0.045 * ((v_light - 0.52) / 0.48)
+            C_surf = 0.042 + 0.045 * (0.4 + 0.6 * v_chroma)
+            L_alt = L_surf - 0.068
+            L_elev = min(0.985, L_surf + 0.055)
+            L_ink = 0.155
+            L_muted = 0.395
+            L_hair = L_surf - 0.145
 
-    surf_hex, surf_ok, surf_rgb = neutral_at(L_surf)
-    alt_hex, alt_ok, _ = neutral_at(L_alt)
-    elev_hex, elev_ok, _ = neutral_at(L_elev)
-    ink_hex, ink_ok, ink_rgb = neutral_at(L_ink)
-    muted_hex, muted_ok, muted_rgb = neutral_at(L_muted)
-    hair_hex, hair_ok, _ = neutral_at(L_hair)
+    else:  # crisp_daylight
+        is_dark = False
+        base_hue = raw_hue
+        L_surf = 0.980 + 0.012 * v_light
+        C_surf = 0.004 + 0.008 * v_chroma
+        L_alt = 0.942
+        L_elev = 0.996
+        L_ink = 0.145
+        L_muted = 0.435
+        L_hair = 0.865
 
-    # Guarantee >= 4.6:1 contrast on --ink-muted by nudging L_muted if needed
-    step_dir = 0.02 if is_dark else -0.02
+    surf_hex, surf_ok, surf_rgb, c_actual = oklch_to_gamut_srgb(L_surf, C_surf, base_hue)
+    alt_hex, alt_ok, _, _ = oklch_to_gamut_srgb(L_alt, C_surf * 1.15, (base_hue + 4.0) % 360.0)
+    elev_hex, elev_ok, _, _ = oklch_to_gamut_srgb(L_elev, C_surf * 0.85, base_hue)
+    ink_hex, ink_ok, ink_rgb, _ = oklch_to_gamut_srgb(L_ink, min(0.025, C_surf * 0.6), base_hue)
+    muted_hex, muted_ok, muted_rgb, _ = oklch_to_gamut_srgb(L_muted, min(0.035, C_surf * 0.8), base_hue)
+    hair_hex, hair_ok, _, _ = oklch_to_gamut_srgb(L_hair, min(0.035, C_surf * 0.9), base_hue)
+
+    # Enforce strict WCAG contrast >= 4.75:1 on muted ink and >= 8.2:1 on primary ink
+    step_dir = 0.022 if is_dark else -0.022
+    for _ in range(14):
+        if wcag_contrast(surf_rgb, muted_rgb) >= 4.75:
+            break
+        L_muted = max(0.08, min(0.95, L_muted + step_dir))
+        muted_hex, muted_ok, muted_rgb, _ = oklch_to_gamut_srgb(L_muted, min(0.03, C_surf * 0.7), base_hue)
+
     for _ in range(12):
-        if wcag_contrast(surf_rgb, muted_rgb) >= 4.65:
+        if wcag_contrast(surf_rgb, ink_rgb) >= 8.2:
             break
-        L_muted = max(0.08, min(0.94, L_muted + step_dir))
-        muted_hex, muted_ok, muted_rgb = neutral_at(L_muted)
+        L_ink = max(0.05, min(0.98, L_ink + step_dir))
+        ink_hex, ink_ok, ink_rgb, _ = oklch_to_gamut_srgb(L_ink, min(0.02, C_surf * 0.5), base_hue)
 
-    # Guarantee >= 8.0:1 contrast on primary --ink
-    for _ in range(10):
-        if wcag_contrast(surf_rgb, ink_rgb) >= 8.0:
-            break
-        L_ink = max(0.05, min(0.97, L_ink + step_dir))
-        ink_hex, ink_ok, ink_rgb = neutral_at(L_ink)
-
-    # Accent hue harmony (continuous mapping across monochrome, analogous, split-comp, complementary)
-    if v_harmony < 0.22:
-        delta_h = (v_harmony / 0.22) * 14.0
-    elif v_harmony < 0.52:
-        delta_h = 24.0 + ((v_harmony - 0.22) / 0.30) * 32.0
-    elif v_harmony < 0.80:
-        delta_h = 125.0 + ((v_harmony - 0.52) / 0.28) * 30.0
-    else:
-        delta_h = 168.0 + ((v_harmony - 0.80) / 0.20) * 24.0
-
+    # Harmonic accent hue
+    harmony_angles = [28.0, 135.0, 165.0, 205.0]
+    delta_h = harmony_angles[min(3, int(v_harmony * 4))] + (v_harmony * 18.0)
     accent_hue = (base_hue + delta_h) % 360.0
-    # Avoid cliche default AI purple-indigo (258..304 deg) unless user taste explicitly steered there
-    if 258.0 <= accent_hue <= 304.0:
-        accent_hue = (accent_hue + 54.0) % 360.0
+    if 256.0 <= accent_hue <= 306.0:
+        accent_hue = (accent_hue + 58.0) % 360.0
 
-    accent_L = 0.68 + 0.12 * v_chroma if is_dark else 0.46 + 0.12 * v_chroma
-    accent_C = 0.055 + 0.185 * (0.25 + 0.75 * v_chroma)
-    acc_hex, acc_ok, acc_rgb = oklch_to_gamut_srgb(accent_L, accent_C, accent_hue)
+    accent_L = 0.72 + 0.09 * v_chroma if is_dark else 0.46 + 0.09 * v_chroma
+    accent_C = 0.135 + 0.085 * v_chroma
+    acc_hex, acc_ok, acc_rgb, _ = oklch_to_gamut_srgb(accent_L, accent_C, accent_hue)
 
-    # Ensure accent stands out visibly from surface (>= 3.1:1 non-text/UI contrast)
     acc_dir = 0.025 if is_dark else -0.025
-    for _ in range(12):
-        if wcag_contrast(surf_rgb, acc_rgb) >= 3.15:
+    for _ in range(14):
+        if wcag_contrast(surf_rgb, acc_rgb) >= 3.25:
             break
-        accent_L = max(0.22, min(0.88, accent_L + acc_dir))
-        acc_hex, acc_ok, acc_rgb = oklch_to_gamut_srgb(accent_L, accent_C, accent_hue)
+        accent_L = max(0.22, min(0.89, accent_L + acc_dir))
+        acc_hex, acc_ok, acc_rgb, _ = oklch_to_gamut_srgb(accent_L, accent_C, accent_hue)
 
-    # Pick high-contrast foreground ink for solid accent buttons/tags
-    _, dark_on_acc_ok, dark_on_acc_rgb = oklch_to_gamut_srgb(0.13, 0.01, accent_hue)
-    _, light_on_acc_ok, light_on_acc_rgb = oklch_to_gamut_srgb(0.97, 0.008, accent_hue)
-    if wcag_contrast(acc_rgb, dark_on_acc_rgb) >= wcag_contrast(acc_rgb, light_on_acc_rgb):
-        acc_ink_hex, acc_ink_ok, _ = oklch_to_gamut_srgb(0.13, 0.01, accent_hue)
+    _, dark_on_acc_ok, dark_on_acc_rgb, _ = oklch_to_gamut_srgb(0.13, 0.012, accent_hue)
+    _, light_on_acc_ok, light_on_acc_rgb, _ = oklch_to_gamut_srgb(0.975, 0.008, accent_hue)
+    acc_ink_ok = dark_on_acc_ok if wcag_contrast(acc_rgb, dark_on_acc_rgb) >= wcag_contrast(acc_rgb, light_on_acc_rgb) else light_on_acc_ok
+
+    # Surface elevation & ambient lighting tokens
+    if is_dark:
+        shadow_elev = "0 24px 48px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09)"
+        ambient_glow = f"radial-gradient(circle at 72% 18%, oklch({min(0.45, L_surf + 0.16):.2f} 0.07 {accent_hue:.1f} / 0.24), transparent 58%)"
     else:
-        acc_ink_hex, acc_ink_ok, _ = oklch_to_gamut_srgb(0.97, 0.008, accent_hue)
+        shadow_elev = "0 18px 40px -14px rgba(15, 18, 24, 0.11), 0 2px 6px -1px rgba(15, 18, 24, 0.05)"
+        ambient_glow = f"radial-gradient(circle at 78% 14%, oklch({max(0.82, L_surf - 0.06):.2f} 0.05 {accent_hue:.1f} / 0.22), transparent 55%)"
 
     return {
+        "atmosphere_mode": atmosphere_mode,
         "polarity": "dark" if is_dark else "light",
         "base_hue_deg": round(base_hue, 1),
         "accent_hue_deg": round(accent_hue, 1),
         "surface_lightness": round(L_surf, 3),
+        "surface_chroma": round(c_actual, 4),
         "verified_contrast": {
             "ink_on_surface": round(wcag_contrast(surf_rgb, ink_rgb), 2),
             "muted_on_surface": round(wcag_contrast(surf_rgb, muted_rgb), 2),
@@ -385,12 +388,14 @@ def synthesize_palette(vec: list[float]) -> dict:
             "--accent": acc_ok,
             "--accent-hex": acc_hex,
             "--accent-ink": acc_ink_ok,
+            "--shadow-elevated": shadow_elev,
+            "--ambient-glow": ambient_glow,
         },
     }
 
 
 # ---------------------------------------------------------------------------
-# Metric-Based Algorithmic Typeface Pairing (over 400+ Real Measured Fonts)
+# `file://`-Safe Typeface Selection & Inline @font-face Generation
 # ---------------------------------------------------------------------------
 
 def load_json(path: Path, default: dict) -> dict:
@@ -403,11 +408,25 @@ def save_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
-def _build_font_css_urls(selected_fonts: list[dict]) -> list[str]:
-    """Constructs guaranteed-valid Google Fonts and Fontshare stylesheet URLs using exact weights."""
-    gf_parts = []
-    fs_parts = []
-    seen = set()
+def _pick_target_weights(weights: list[int]) -> list[int]:
+    max_disp_w = max(w for w in weights if w <= 800) if any(w <= 800 for w in weights) else weights[-1]
+    target_ws = []
+    for candidate in (400, max_disp_w, 700, 500, 600, min(weights)):
+        if candidate in weights and candidate not in target_ws:
+            target_ws.append(candidate)
+    return sorted(target_ws[:4])
+
+
+def _build_font_loading_assets(selected_fonts: list[dict]) -> tuple[list[str], str]:
+    """
+    Returns:
+      1. `html_link_tags` for Google Fonts (which always serve explicit https://fonts.gstatic.com URLs).
+      2. `inline_font_face_css` for Fontshare studio fonts using direct `https://cdn.fontshare.com/...woff2`
+         URLs so local `file://` HTML previews NEVER fail on protocol-relative `//cdn.fontshare.com`!
+    """
+    gf_parts: list[str] = []
+    font_face_blocks: list[str] = []
+    seen: set[tuple[str, str]] = set()
 
     for f in selected_fonts:
         key = (f["provider"], f["family"])
@@ -415,115 +434,99 @@ def _build_font_css_urls(selected_fonts: list[dict]) -> list[str]:
             continue
         seen.add(key)
 
-        weights = sorted(set(f["weights"]))
-        # Always include 400, 500/600, 700, and recommended display weight <= 800 so --weight-display is always loaded
-        max_disp_w = max(w for w in weights if w <= 800) if any(w <= 800 for w in weights) else weights[-1]
-        target_ws = []
-        for candidate in (400, max_disp_w, 700, 500, 600, min(weights)):
-            if candidate in weights and candidate not in target_ws:
-                target_ws.append(candidate)
-        target_ws = sorted(target_ws[:4])
-
+        target_ws = _pick_target_weights(sorted(set(f["weights"])))
         if f["provider"] == "google":
             w_str = ";".join(str(w) for w in target_ws)
             gf_parts.append(f"family={f['slug']}:wght@{w_str}")
         elif f["provider"] == "fontshare":
-            w_str = ",".join(str(w) for w in target_ws)
-            fs_parts.append(f"f[]={f['slug']}@{w_str}")
+            woff_map = f.get("woff2_files") or {}
+            for w in target_ws:
+                url = woff_map.get(str(w))
+                if url:
+                    font_face_blocks.append(
+                        f"@font-face {{\n"
+                        f"  font-family: '{f['family']}';\n"
+                        f"  src: url('{url}') format('woff2');\n"
+                        f"  font-weight: {w};\n"
+                        f"  font-style: normal;\n"
+                        f"  font-display: swap;\n"
+                        f"}}"
+                    )
 
-    urls = []
+    link_tags = []
     if gf_parts:
-        urls.append(f"https://fonts.googleapis.com/css2?{'&'.join(gf_parts)}&display=swap")
-    if fs_parts:
-        urls.append(f"https://api.fontshare.com/v2/css?{'&'.join(fs_parts)}&display=swap")
-    return urls
+        gf_url = f"https://fonts.googleapis.com/css2?{'&'.join(gf_parts)}&display=swap"
+        link_tags.append(f'<link rel="stylesheet" href="{gf_url}">')
+
+    return link_tags, "\n".join(font_face_blocks)
 
 
-def select_font_triad(
+def select_world_font_triad(
     vec: list[float],
+    target_voice: str,
+    allows_mono: bool,
     pool: list[dict],
     used_families: set[str],
     recent_cooldown: set[str],
 ) -> dict:
     """
-    Pairs Display + Body + Mono algorithmically using optical metrics:
-      vec[4] = serif_tension, vec[9] = type_expressiveness, vec[6] = spatial_density
-    Enforces zero overlap across the 4 previews and penalizes recently used fonts.
+    Selects a genuinely distinctive Display font from `target_voice` (`editorial_serif`,
+    `architectural_display`, `studio_grotesque`, `humanist_craft`), pairs it with a high-legibility
+    `latin-ext` Body workhorse (NEVER Display == Body except clean studio_grotesque if needed,
+    here strictly distinct Display != Body so typographic contrast is unmistakable), plus Mono.
     """
-    v_serif = vec[4]
     v_expr = vec[9]
-    v_density = vec[6]
+    voice_pool = [
+        f for f in pool
+        if f.get("display_voice") == target_voice and f["family"] not in used_families
+    ]
+    if not voice_pool:
+        voice_pool = [f for f in pool if f["can_display"] and f["family"] not in used_families]
 
-    # Target optical coordinates
-    if v_serif < 0.28:
-        disp_target_serif, body_target_serif = 0.0, 0.0
-    elif v_serif < 0.58:
-        disp_target_serif, body_target_serif = 0.9, 0.0   # High-contrast serif/slab display + crisp sans body
-    elif v_serif < 0.80:
-        disp_target_serif, body_target_serif = 0.0, 0.9   # Architectural grotesque display + editorial serif body
-    else:
-        disp_target_serif, body_target_serif = 1.0, 1.0   # Full literary/editorial serif hierarchy
-
-    target_width = 0.35 if v_density > 0.65 else (0.65 if v_expr > 0.65 else 0.50)
-
-    display_candidates = [f for f in pool if f["can_display"] and f["family"] not in used_families]
-    body_candidates = [f for f in pool if f["can_body"] and f["family"] not in used_families]
-    mono_candidates = [f for f in pool if f["can_mono"] and f["family"] not in used_families]
-
-    def score_display(f: dict) -> float:
+    def score_disp(f: dict) -> float:
         m = f["metrics"]
-        dist = (
-            1.5 * abs(m["serifness"] - disp_target_serif)
-            + 1.1 * abs(m["expressiveness"] - v_expr)
-            + 0.7 * abs(m["width"] - target_width)
-        )
-        studio_bonus = -0.14 if f["provider"] == "fontshare" else 0.0
-        cooldown_pen = 0.65 if f["family"] in recent_cooldown else 0.0
-        return dist + studio_bonus + cooldown_pen + random.uniform(0.0, 0.16)
+        dist = abs(m["expressiveness"] - (0.35 + 0.55 * v_expr))
+        studio_bonus = -0.22 if f["provider"] == "fontshare" else 0.0
+        cooldown_pen = 0.70 if f["family"] in recent_cooldown else 0.0
+        return dist + studio_bonus + cooldown_pen + random.uniform(0.0, 0.22)
 
-    disp = min(display_candidates, key=score_display)
+    disp = min(voice_pool, key=score_disp)
     used_families.add(disp["family"])
 
-    # Superfamily option when both targets share classification and display font is also body-capable
-    use_superfamily = (
-        abs(disp_target_serif - body_target_serif) < 0.15
-        and v_expr < 0.32
-        and disp["can_body"]
-    )
+    # Pair contrasting high-legibility body font
+    prefer_body_serif = target_voice == "editorial_serif" and vec[4] > 0.72
+    body_pool = [
+        f for f in pool
+        if f["can_body"]
+        and f["family"] not in used_families
+        and ((f["metrics"]["serifness"] >= 0.6) if prefer_body_serif else (f["metrics"]["serifness"] < 0.4))
+    ]
+    if not body_pool:
+        body_pool = [f for f in pool if f["can_body"] and f["family"] not in used_families]
 
-    if use_superfamily:
-        body = disp
-    else:
-        rem_body = [f for f in body_candidates if f["family"] not in used_families]
+    def score_body(f: dict) -> float:
+        m = f["metrics"]
+        studio_bonus = -0.15 if f["provider"] == "fontshare" else 0.0
+        cooldown_pen = 0.50 if f["family"] in recent_cooldown else 0.0
+        return abs(m["width"] - 0.50) + 0.6 * m["expressiveness"] + studio_bonus + cooldown_pen + random.uniform(0.0, 0.18)
 
-        def score_body(f: dict) -> float:
-            m = f["metrics"]
-            # Match optical thickness/line-height compatibility while respecting target classification
-            dist = (
-                1.6 * abs(m["serifness"] - body_target_serif)
-                + 0.9 * abs(m["width"] - 0.50)
-                + 0.8 * m["expressiveness"]  # workhorse body: prefer lower expressiveness
-            )
-            studio_bonus = -0.10 if f["provider"] == "fontshare" else 0.0
-            cooldown_pen = 0.55 if f["family"] in recent_cooldown else 0.0
-            return dist + studio_bonus + cooldown_pen + random.uniform(0.0, 0.14)
+    body = min(body_pool, key=score_body)
+    used_families.add(body["family"])
 
-        body = min(rem_body, key=score_body)
-        used_families.add(body["family"])
-
-    def score_mono(f: dict) -> float:
-        cooldown_pen = 0.60 if f["family"] in recent_cooldown else 0.0
-        return abs(f["metrics"]["width"] - 0.5) + cooldown_pen + random.uniform(0.0, 0.25)
-
-    mono = min(mono_candidates, key=score_mono)
+    mono_pool = [f for f in pool if f["can_mono"] and f["family"] not in used_families]
+    mono = random.choice(mono_pool[:10]) if mono_pool else body
     used_families.add(mono["family"])
 
-    urls = _build_font_css_urls([disp, body, mono])
-    disp_weight = max(w for w in disp["weights"] if w <= 800) if any(w <= 800 for w in disp["weights"]) else disp["weights"][-1]
-    if disp["category"] == "serif" and 400 in disp["weights"] and v_expr > 0.55:
-        disp_weight = 400 if 500 not in disp["weights"] else 500
+    fonts_to_load = [disp, body] + ([mono] if allows_mono else [])
+    link_tags, inline_faces = _build_font_loading_assets(fonts_to_load)
+
+    if disp["category"] == "serif" and 400 in disp["weights"] and target_voice == "editorial_serif":
+        disp_weight = 500 if 500 in disp["weights"] else (600 if 600 in disp["weights"] else 400)
+    else:
+        disp_weight = max(w for w in disp["weights"] if w <= 800) if any(w <= 800 for w in disp["weights"]) else disp["weights"][-1]
 
     return {
+        "display_voice": target_voice,
         "display": {
             "family": disp["family"],
             "provider": disp["provider"],
@@ -539,78 +542,59 @@ def select_font_triad(
         "mono": {
             "family": mono["family"],
             "provider": mono["provider"],
-            "css_stack": f"'{mono['family']}', monospace",
-            "recommended_weight": 400,
+            "css_stack": f"'{mono['family']}', monospace" if allows_mono else "ui-monospace, monospace",
+            "allowed_for_ui_labels": allows_mono,
         },
-        "stylesheet_urls": urls,
-        "html_link_tags": [f'<link rel="stylesheet" href="{u}">' for u in urls],
+        "html_link_tags": link_tags,
+        "inline_font_face_css": inline_faces,
     }
 
 
 # ---------------------------------------------------------------------------
-# Continuous Spatial, Typographic Rhythm & Motion Physics Synthesis
+# Geometry, Rhythm & Motion Synthesis
 # ---------------------------------------------------------------------------
 
-def synthesize_geometry_and_motion(vec: list[float], grid_choice: tuple[str, str]) -> dict:
-    v_scale = vec[5]
-    v_density = vec[6]
-    v_sharp = vec[7]
-    v_stiff = vec[10]
-    v_grain = vec[11]
+def synthesize_world_geometry(vec: list[float], world: dict, grid_choice: tuple[str, str]) -> dict:
+    v_scale, v_density, v_stiff = vec[5], vec[6], vec[10]
 
-    type_ratio = round(1.18 + 0.62 * v_scale, 3)  # 1.180 .. 1.800
-    hero_min_rem = round(2.1 + 1.1 * v_scale, 2)
-    hero_vw = round(3.4 + 4.8 * v_scale, 2)
-    hero_max_rem = round(3.2 + 4.6 * v_scale, 2)
-    tracking_display = f"{round(-0.015 - 0.032 * v_scale, 3)}em"
-    lh_display = round(1.08 - 0.14 * v_scale, 2)
+    if world["id"] == "warm-editorial-publication":
+        type_ratio = round(1.52 + 0.28 * v_scale, 3)
+        hero_clamp = f"clamp(2.75rem, {round(5.2 + 2.4 * v_scale, 2)}vw, {round(4.8 + 2.4 * v_scale, 2)}rem)"
+        tracking = "-0.025em"
+        leading = "1.02"
+    elif world["id"] == "bold-chromatic-poster":
+        type_ratio = round(1.58 + 0.25 * v_scale, 3)
+        hero_clamp = f"clamp(2.9rem, {round(5.8 + 2.6 * v_scale, 2)}vw, {round(5.2 + 2.6 * v_scale, 2)}rem)"
+        tracking = "-0.036em"
+        leading = "0.96"
+    elif world["id"] == "atmospheric-depth-showcase":
+        type_ratio = round(1.36 + 0.22 * v_scale, 3)
+        hero_clamp = f"clamp(2.35rem, {round(4.2 + 1.8 * v_scale, 2)}vw, {round(3.8 + 1.6 * v_scale, 2)}rem)"
+        tracking = "-0.030em"
+        leading = "1.05"
+    else:  # precision-workbench-utility
+        type_ratio = round(1.24 + 0.16 * v_scale, 3)
+        hero_clamp = f"clamp(1.95rem, {round(3.0 + 1.2 * v_scale, 2)}vw, {round(2.85 + 1.0 * v_scale, 2)}rem)"
+        tracking = "-0.022em"
+        leading = "1.08"
 
-    pad_section = f"clamp({round(2.5 - 1.0 * v_density, 2)}rem, {round(6.5 - 3.2 * v_density, 1)}vw, {round(7.5 - 3.8 * v_density, 2)}rem)"
-    gap_grid = f"clamp({round(0.75 + 0.75 * (1 - v_density), 2)}rem, {round(2.4 - 1.2 * v_density, 2)}vw, {round(2.75 - 1.5 * v_density, 2)}rem)"
-    measure_ch = f"{round(68 - 16 * v_density)}ch"
-
-    if v_sharp > 0.72:
-        radius = "0px"
-    elif v_sharp > 0.45:
-        radius = "2px"
-    elif v_sharp > 0.20:
-        radius = "6px"
-    else:
-        radius = "10px"
-
-    # Emil-grade motion engineering calibrated "to a point" by motion_stiffness
-    # Universal law: NEVER ease-in for UI entrances; keep micro-interactions <= 260ms
-    if v_stiff > 0.75:
-        ease_out = "cubic-bezier(0.16, 1, 0.3, 1)" if v_stiff < 0.9 else "cubic-bezier(0.2, 0, 0, 1)"
-        dur_fast = "90ms"
-        dur_ui = "150ms"
-        motion_character = "Crisp mechanical zero-overshoot snap (compositor transform/opacity only)"
-    elif v_stiff > 0.35:
-        ease_out = "cubic-bezier(0.23, 1, 0.32, 1)"
-        dur_fast = "130ms"
-        dur_ui = "200ms"
-        motion_character = "Responsive strong ease-out deceleration (origin-aware, sub-220ms)"
-    else:
-        ease_out = "cubic-bezier(0.22, 1, 0.36, 1)"
-        dur_fast = "160ms"
-        dur_ui = "250ms"
-        motion_character = "Silky high-inertia ease-out deceleration (subtle 8px-12px travel max)"
-
-    grain_opacity = round(0.035 * v_grain, 3) if v_grain > 0.38 else 0.0
+    radius = random.choice(world["radius_choices"])
+    ease_out = "cubic-bezier(0.16, 1, 0.3, 1)" if v_stiff > 0.68 else "cubic-bezier(0.22, 1, 0.36, 1)"
+    dur_fast = "120ms" if v_stiff > 0.68 else "160ms"
+    dur_ui = "180ms" if v_stiff > 0.68 else "240ms"
 
     return {
         "grid_template_desktop": grid_choice[0],
         "grid_proportion_note": grid_choice[1],
-        "motion_character": motion_character,
-        "grain_opacity": grain_opacity,
         "tokens": {
             "--type-ratio": str(type_ratio),
-            "--text-display": f"clamp({hero_min_rem}rem, {hero_vw}vw, {hero_max_rem}rem)",
-            "--tracking-display": tracking_display,
-            "--leading-display": str(lh_display),
-            "--measure": measure_ch,
-            "--space-section": pad_section,
-            "--space-gap": gap_grid,
+            "--text-display": hero_clamp,
+            "--tracking-display": tracking,
+            "--leading-display": leading,
+            "--measure": f"{round(66 - 12 * v_density)}ch",
+            "--space-section": f"clamp(2.5rem, {round(5.5 - 1.5 * v_density, 1)}vw, {round(6.0 - 1.5 * v_density, 1)}rem)",
+            "--space-cell": "clamp(1.5rem, 2.4vw, 2.5rem)",
+            "--space-gap": f"clamp(1.25rem, {round(2.4 - 0.6 * v_density, 2)}vw, 2.5rem)",
             "--grid-main": grid_choice[0],
             "--radius": radius,
             "--ease-out": ease_out,
@@ -620,8 +604,27 @@ def synthesize_geometry_and_motion(vec: list[float], grid_choice: tuple[str, str
     }
 
 
+def format_css_setup(palette: dict, fonts: dict, geom: dict) -> str:
+    blocks = []
+    if fonts["inline_font_face_css"]:
+        blocks.append("/* Direct HTTPS WOFF2 @font-face (100% file:// and https:// compatible) */\n" + fonts["inline_font_face_css"])
+    lines = [":root {"]
+    for k, v in palette["tokens"].items():
+        lines.append(f"  {k}: {v};")
+    lines.append(f"  --font-display: {fonts['display']['css_stack']};")
+    lines.append(f"  --font-body: {fonts['body']['css_stack']};")
+    if fonts["mono"]["allowed_for_ui_labels"]:
+        lines.append(f"  --font-mono: {fonts['mono']['css_stack']};")
+    lines.append(f"  --weight-display: {fonts['display']['recommended_weight']};")
+    for k, v in geom["tokens"].items():
+        lines.append(f"  {k}: {v};")
+    lines.append("}")
+    blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
+
 # ---------------------------------------------------------------------------
-# Latin Hypercube + Maximin Farthest-Point Sampling in [0, 1]^12
+# Sampling & CLI Commands
 # ---------------------------------------------------------------------------
 
 def infer_domain_slug(prompt: str, explicit_domain: str | None) -> str:
@@ -630,6 +633,7 @@ def infer_domain_slug(prompt: str, explicit_domain: str | None) -> str:
     words = [w for w in re.findall(r"[a-z]{3,}", prompt.lower()) if w not in {
         "build", "make", "create", "design", "website", "site", "page", "landing",
         "web", "app", "for", "the", "and", "with", "that", "modern", "clean", "new",
+        "use", "skill", "presentation", "https", "github", "com",
     }]
     return "-".join(words[:2]) if words else "general"
 
@@ -643,75 +647,39 @@ def latin_hypercube_candidates(n_samples: int, dim: int) -> list[list[float]]:
 
 def circular_hue_dist(h1: float, h2: float) -> float:
     diff = abs(h1 - h2) % 1.0
-    return min(diff, 1.0 - diff) * 2.0  # normalized to [0, 1]
+    return min(diff, 1.0 - diff) * 2.0
 
 
 def vector_distance(v1: list[float], v2: list[float]) -> float:
     sq = 0.0
     for idx, (a, b) in enumerate(zip(v1, v2)):
-        if idx == 1:  # hue_angle is circular
-            d = circular_hue_dist(a, b) * 1.35
-        elif idx in (0, 4, 5, 6):  # weight polarity, serif tension, scale, density higher
-            d = (a - b) * 1.30
-        else:
-            d = a - b
+        d = circular_hue_dist(a, b) * 1.6 if idx == 1 else (a - b)
         sq += d * d
     return math.sqrt(sq)
-
-
-def score_taste_affinity(vec: list[float], domain_weights: dict[str, float]) -> float:
-    score = 0.0
-    for axis, val in zip(AXES, vec):
-        w = domain_weights.get(axis, 0.0)
-        score += w * (val - 0.5) * 2.0
-    return score + random.uniform(-0.22, 0.22)
 
 
 def sample_four_divergent_vectors(domain: str, taste: dict) -> list[list[float]]:
     candidates = latin_hypercube_candidates(n_samples=256, dim=len(AXES))
     domain_weights = taste.get("contexts", {}).get(domain, {})
 
-    # Concept 1: highest taste-affinity + exploration jitter
-    candidates.sort(key=lambda v: score_taste_affinity(v, domain_weights), reverse=True)
+    def score_affinity(vec: list[float]) -> float:
+        s = sum(domain_weights.get(axis, 0.0) * (val - 0.5) * 2.0 for axis, val in zip(AXES, vec))
+        return s + random.uniform(-0.22, 0.22)
+
+    candidates.sort(key=score_affinity, reverse=True)
     selected = [candidates.pop(0)]
 
-    # Concepts 2..4: Maximin farthest-point sampling with polarity diversity bonus
     while len(selected) < 4 and candidates:
-        has_dark = any(s[0] < 0.42 for s in selected)
-        light_count = sum(1 for s in selected if s[0] >= 0.42)
-
-        def min_dist_score(cand: list[float]) -> float:
-            base_min = min(vector_distance(cand, s) for s in selected)
-            polarity_bonus = 0.0
-            if not has_dark and cand[0] < 0.42:
-                polarity_bonus = 0.45
-            elif light_count < 2 and cand[0] >= 0.42:
-                polarity_bonus = 0.35
-            return base_min + polarity_bonus
-
-        best = max(candidates, key=min_dist_score)
+        # Enforce wide hue separation (>= 50 deg) across the 4 vectors
+        best = max(
+            candidates,
+            key=lambda cand: min(vector_distance(cand, s) for s in selected)
+            + 0.5 * min(circular_hue_dist(cand[1], s[1]) for s in selected),
+        )
         selected.append(best)
         candidates.remove(best)
 
     return selected
-
-
-# ---------------------------------------------------------------------------
-# Commands: diverge, feedback, compile, switcher, audit
-# ---------------------------------------------------------------------------
-
-def format_css_root(palette: dict, fonts: dict, geom: dict) -> str:
-    lines = [":root {"]
-    for k, v in palette["tokens"].items():
-        lines.append(f"  {k}: {v};")
-    lines.append(f"  --font-display: {fonts['display']['css_stack']};")
-    lines.append(f"  --font-body: {fonts['body']['css_stack']};")
-    lines.append(f"  --font-mono: {fonts['mono']['css_stack']};")
-    lines.append(f"  --weight-display: {fonts['display']['recommended_weight']};")
-    for k, v in geom["tokens"].items():
-        lines.append(f"  {k}: {v};")
-    lines.append("}")
-    return "\n".join(lines)
 
 
 def cmd_diverge(args: argparse.Namespace) -> None:
@@ -721,29 +689,23 @@ def cmd_diverge(args: argparse.Namespace) -> None:
     tf_db = load_json(TYPEFACES_PATH, {})
     pool = tf_db.get("typefaces", [])
     if not pool:
-        print("Error: data/typefaces.json missing or empty. Run scripts/build_typefaces.py.", file=sys.stderr)
+        print("Error: data/typefaces.json missing. Run scripts/build_typefaces.py.", file=sys.stderr)
         sys.exit(1)
 
     taste = load_json(TASTE_PATH, {"contexts": {}, "recent_fonts": [], "history": []})
     domain = infer_domain_slug(args.prompt, args.domain)
-    recent_cooldown = set(taste.get("recent_fonts", [])[-24:])
+    recent_cooldown = set(taste.get("recent_fonts", [])[-28:])
 
     vectors = sample_four_divergent_vectors(domain, taste)
-
-    # Permute orthogonal structural constraints so every preview gets a unique tuple
-    entries = list(ENTRY_MODES)
-    navs = list(NAV_TOPOLOGIES)
-    seps = list(SEPARATION_LAWS)
-    grids = random.sample(COMPOUND_GRIDS, k=4)
-    random.shuffle(entries)
-    random.shuffle(navs)
-    random.shuffle(seps)
+    worlds = list(MATERIALITY_WORLDS)
+    random.shuffle(worlds)
+    grids = random.sample(CLEAN_PROPORTIONAL_GRIDS, k=4)
 
     quadrant_roles = [
         "Quadrant I   (Axis-X Pole A × Axis-Y Pole C)",
         "Quadrant II  (Axis-X Pole B × Axis-Y Pole D — Maximal Opposition)",
         "Quadrant III (Axis-X Pole A × Axis-Y Pole D — Orthogonal Synthesis)",
-        "Quadrant IV  (Axis-X Pole B × Axis-Y Pole C — Subversive Tension)",
+        "Quadrant IV  (Axis-X Pole B × Axis-Y Pole C — Counter-Angle)",
     ]
 
     used_families: set[str] = set()
@@ -752,52 +714,56 @@ def cmd_diverge(args: argparse.Namespace) -> None:
 
     for idx in range(4):
         vec = vectors[idx]
-        palette = synthesize_palette(vec)
-        fonts = select_font_triad(vec, pool, used_families, recent_cooldown)
-        geom = synthesize_geometry_and_motion(vec, grids[idx])
+        world = worlds[idx]
+        palette = synthesize_atmosphere_palette(vec, world["atmosphere_mode"])
+        fonts = select_world_font_triad(
+            vec,
+            target_voice=world["display_voice"],
+            allows_mono=world["allows_mono_chrome"],
+            pool=pool,
+            used_families=used_families,
+            recent_cooldown=recent_cooldown,
+        )
+        geom = synthesize_world_geometry(vec, world, grids[idx])
         newly_surfaced_fonts.extend([fonts["display"]["family"], fonts["body"]["family"]])
 
         concepts.append({
             "index": idx + 1,
             "quadrant_role": quadrant_roles[idx],
+            "materiality_world": {
+                "id": world["id"],
+                "title": world["title"],
+                "navigation_pattern": world["nav_pattern"],
+                "composition_directive": world["composition_directive"],
+                "strict_bans": world["strict_bans"],
+                "requires_elevation_shadow": world["requires_elevation_shadow"],
+                "allows_mono_chrome": world["allows_mono_chrome"],
+            },
             "vector": dict(zip(AXES, vec)),
             "palette": palette,
             "typography": fonts,
             "geometry_and_motion": geom,
-            "structural_constraints": {
-                "entry_mode": entries[idx],
-                "navigation_topology": navs[idx],
-                "separation_law": seps[idx],
-            },
-            "css_root_block": format_css_root(palette, fonts, geom),
+            "css_setup_block": format_css_setup(palette, fonts, geom),
         })
 
-    # Track surfaced fonts for multi-session cooldown variety
-    taste["recent_fonts"] = (taste.get("recent_fonts", []) + newly_surfaced_fonts)[-36:]
+    taste["recent_fonts"] = (taste.get("recent_fonts", []) + newly_surfaced_fonts)[-40:]
     save_json(TASTE_PATH, taste)
 
     session = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "prompt": args.prompt,
         "domain": domain,
-        "quarantined_cliche_fonts": tf_db.get("quarantined_cliches", []),
-        "domain_tension_protocol": {
-            "step_a_quarantine_typicality": (
-                "Before writing HTML, explicitly list 5 predictable website clichés for THIS specific prompt/industry "
-                "(both generic corporate templates AND trendy indie redesign tropes) and ban all 5."
-            ),
-            "step_b_derive_2x2_tension_axes": (
-                "Identify two genuine strategic tensions INSIDE this subject matter (Axis X: Pole A <-> Pole B; "
-                "Axis Y: Pole C <-> Pole D). Assign Concept 1..4 to the 4 quadrants and anchor each to a real, "
-                "domain-native non-web physical or historical artifact—NEVER a generic retro/zine costume."
-            ),
-        },
-        "universal_craft_floor": [
-            "Compositor-only motion (transform, opacity); NEVER transition: all; NEVER ease-in on UI entrances.",
-            "Include @media (prefers-reduced-motion: reduce) disabling non-essential movement.",
-            "text-wrap: balance on headings, text-wrap: pretty on body copy, font-variant-numeric: tabular-nums on numbers.",
-            "Minimum 44x44px interactive touch targets, visible :focus-visible outline using --accent, tactile :active state.",
-            "Zero repeat(3, 1fr) equal feature cards, zero pill badges above <h1>, zero gradient-clipped headline spans.",
+        "preview_scope_law": (
+            "CRITICAL: Each preview-1..4.html MUST be a focused, ultra-polished 1-screen to 1.4-screen "
+            "(100svh-140svh, <= 340 lines) prototype—NOT a rushed 500-line multi-section page! Spend 100% "
+            "of your craft budget making each preview look like a finished design studio hero + interactive centerpiece."
+        ),
+        "layout_integrity_laws": [
+            "NEVER build ragged, partially filled CSS grids where adjacent cells end at mismatched heights.",
+            "Every bordered or tinted container MUST have >= 1.5rem (var(--space-cell)) internal padding.",
+            "Section headings MUST have >= 1.25rem breathing room from adjacent containers—never collide with borders.",
+            "Paste `css_setup_block` (including direct https:// @font-face rules) verbatim so `file://` fonts NEVER fall back to Arial or Times New Roman.",
+            "ONLY the single `precision-workbench-utility` preview may use `01 / 02 / 03` numbered lists or `--font-mono` UI labels.",
         ],
         "concepts": concepts,
     }
@@ -868,19 +834,18 @@ def cmd_compile(args: argparse.Namespace) -> None:
         "choice_index": chosen["index"],
         "domain": session["domain"],
         "quadrant_role": chosen["quadrant_role"],
+        "materiality_world": chosen["materiality_world"],
         "html_link_tags": chosen["typography"]["html_link_tags"],
-        "css_root_block": chosen["css_root_block"],
+        "css_setup_block": chosen["css_setup_block"],
         "verified_wcag_contrast": chosen["palette"]["verified_contrast"],
-        "structural_constraints": chosen["structural_constraints"],
         "geometry_and_motion": chosen["geometry_and_motion"],
-        "universal_craft_floor": session["universal_craft_floor"],
+        "layout_integrity_laws": session["layout_integrity_laws"],
         "banned_slop_phrases": BANNED_SLOP_PHRASES,
     }
     print(json.dumps(contract, indent=2))
 
 
 def cmd_switcher(args: argparse.Namespace) -> None:
-    """Generates a lightweight iframe comparison shell for preview-1.html .. preview-4.html."""
     out_dir = Path(args.out).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "compare-previews.html"
@@ -895,7 +860,7 @@ def cmd_switcher(args: argparse.Namespace) -> None:
     body { background: #111; color: #eee; font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
     header { height: 42px; background: #161616; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; gap: 12px; }
     .tabs, .viewports { display: flex; gap: 6px; align-items: center; }
-    button { background: #222; color: #ccc; border: 1px solid #333; padding: 5px 11px; cursor: pointer; font: inherit; transition: background 140ms cubic-bezier(0.23,1,0.32,1), color 140ms cubic-bezier(0.23,1,0.32,1); }
+    button { background: #222; color: #ccc; border: 1px solid #333; padding: 5px 11px; cursor: pointer; font: inherit; border-radius: 4px; transition: background 140ms cubic-bezier(0.23,1,0.32,1), color 140ms cubic-bezier(0.23,1,0.32,1); }
     button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; font-weight: 600; }
     button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     main { flex: 1; display: grid; place-items: center; background: #0a0a0a; overflow: auto; }
@@ -906,10 +871,10 @@ def cmd_switcher(args: argparse.Namespace) -> None:
 <body>
   <header>
     <div class="tabs" role="tablist" aria-label="Concept Previews">
-      <button type="button" data-src="preview-1.html" aria-pressed="true">[1] Quadrant I</button>
-      <button type="button" data-src="preview-2.html" aria-pressed="false">[2] Quadrant II</button>
-      <button type="button" data-src="preview-3.html" aria-pressed="false">[3] Quadrant III</button>
-      <button type="button" data-src="preview-4.html" aria-pressed="false">[4] Quadrant IV</button>
+      <button type="button" data-src="preview-1.html" aria-pressed="true">[1] Direction 1</button>
+      <button type="button" data-src="preview-2.html" aria-pressed="false">[2] Direction 2</button>
+      <button type="button" data-src="preview-3.html" aria-pressed="false">[3] Direction 3</button>
+      <button type="button" data-src="preview-4.html" aria-pressed="false">[4] Direction 4</button>
     </div>
     <div class="viewports">
       <span>Keys 1-4 | Viewport:</span>
@@ -945,7 +910,7 @@ def cmd_switcher(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Deterministic HTML/CSS Slop & Cross-Preview Homogeneity Auditor
+# Deterministic HTML/CSS Slop, `file://` Font, & Cross-Preview Homogeneity Auditor
 # ---------------------------------------------------------------------------
 
 class _DOMInspector(HTMLParser):
@@ -965,8 +930,6 @@ class _DOMInspector(HTMLParser):
         self.prev_tag_before_h1: tuple[str, str] | None = None
         self.last_open_tag: tuple[str, str] | None = None
         self.interactive_count = 0
-        self.svg_or_canvas_count = 0
-        self.table_or_dl_count = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
@@ -997,10 +960,6 @@ class _DOMInspector(HTMLParser):
                 self.prev_tag_before_h1 = self.last_open_tag
             if t in {"button", "input", "select", "details", "summary"} or attr_map.get("role") in {"tab", "slider", "switch", "button"}:
                 self.interactive_count += 1
-            if t in {"svg", "canvas"}:
-                self.svg_or_canvas_count += 1
-            if t in {"table", "dl"}:
-                self.table_or_dl_count += 1
             if t not in {"br", "hr", "img", "input", "meta", "link", "source", "path", "circle", "rect", "line"}:
                 self.last_open_tag = (t, cls + " " + attr_map.get("style", ""))
 
@@ -1032,25 +991,33 @@ def _extract_css_var(css: str, var_name: str) -> str:
     return m.group(1).strip() if m else ""
 
 
-def _parse_oklch_lightness(val: str) -> float | None:
-    m = re.search(r"oklch\(\s*([0-9.]+)(%?)", val, re.IGNORECASE)
+def _parse_oklch_tuple(val: str) -> tuple[float, float, float] | None:
+    m = re.search(r"oklch\(\s*([0-9.]+)(%?)\s+([0-9.]+)\s+([0-9.]+)", val, re.IGNORECASE)
     if m:
-        num = float(m.group(1))
-        return num / 100.0 if m.group(2) == "%" else num
-    m_hex = re.search(r"#([0-9a-fA-F]{6})\b", val)
-    if m_hex:
-        h = m_hex.group(1)
-        r, g, b = int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
-        return round(0.2126 * r + 0.7152 * g + 0.0722 * b, 3)
+        L = float(m.group(1)) / (100.0 if m.group(2) == "%" else 1.0)
+        C = float(m.group(3))
+        H = float(m.group(4))
+        return L, C, H
     return None
 
 
-def audit_single_file(path: Path, quarantined_fonts: set[str], allowed_fonts: set[str]) -> dict:
+def _oklch_to_oklab(L: float, C: float, H_deg: float) -> tuple[float, float, float]:
+    rad = math.radians(H_deg)
+    return L, C * math.cos(rad), C * math.sin(rad)
+
+
+def audit_single_file(
+    path: Path,
+    quarantined_fonts: set[str],
+    body_only_fonts: set[str],
+    allowed_fonts: set[str],
+    is_preview_batch: bool,
+) -> dict:
     raw_html = path.read_text(encoding="utf-8", errors="replace")
+    line_count = raw_html.count("\n") + 1
     parser = _DOMInspector()
     parser.feed(raw_html)
 
-    # Load any local relative CSS files
     css_blobs = list(parser.styles)
     for href in parser.stylesheets:
         if not href.startswith(("http://", "https://", "//")):
@@ -1065,30 +1032,54 @@ def audit_single_file(path: Path, quarantined_fonts: set[str], allowed_fonts: se
     errors: list[str] = []
     warnings: list[str] = []
 
-    # 1. Viewport & Contract Tokens
+    # 1. Preview Scope & Viewport
+    if is_preview_batch and line_count > 340:
+        errors.append(
+            f"Preview bloat ({line_count} lines > 340 max): previews MUST be focused 1-to-1.4-screen "
+            "high-craft prototypes, not rushed multi-section pages with broken lower grids."
+        )
     if not parser.has_viewport_meta:
         errors.append("Missing `<meta name=\"viewport\" ...>` tag.")
     for req_var in ("--surface", "--ink", "--accent", "--font-display", "--font-body"):
         if req_var not in full_css and req_var not in raw_html:
             errors.append(f"Missing required design contract CSS variable `{req_var}`.")
 
-    # 2. Quarantined 1st-order & 2nd-order Cliche Fonts
+    # 2. CRITICAL `file://` Broken Fontshare Link Detector
+    for href in parser.stylesheets:
+        if "api.fontshare.com" in href.lower():
+            errors.append(
+                f"Broken `file://` Fontshare `<link>` detected (`{href}`): `api.fontshare.com/v2/css` serves "
+                "protocol-relative `//cdn.fontshare.com` URLs that FAIL on `file://` and fall back to Arial/Times! "
+                "Paste the direct `https://cdn.fontshare.com/...woff2` `@font-face` rules from `css_setup_block`."
+            )
+    if re.search(r"url\(\s*['\"]?//", full_css):
+        errors.append("Protocol-relative `url('//...')` detected in CSS—breaks on `file://`. Always use explicit `https://`.")
+
+    # 3. Quarantined Cliche Fonts & Bland Workhorse Display Check
     css_and_links = (full_css + " " + " ".join(parser.stylesheets)).lower()
     for qf in sorted(quarantined_fonts - allowed_fonts):
         slug_plus = qf.replace(" ", "+")
         if re.search(rf"['\"]{re.escape(qf)}['\"]", css_and_links) or f"family={slug_plus}" in css_and_links:
-            errors.append(f"Quarantined cliché font detected: `{qf}`.")
+            errors.append(f"Quarantined cliché/system-clone font detected: `{qf}`.")
 
-    # 3. Banned AI Slop Copy & Emoji Sparkles
+    font_disp_raw = _extract_css_var(full_css, "--font-display")
+    font_disp_primary = font_disp_raw.split(",")[0].strip().strip("'\"").lower()
+    if font_disp_primary in (body_only_fonts - allowed_fonts):
+        errors.append(
+            f"Bland body workhorse `{font_disp_primary}` used as `--font-display`! "
+            "Use the synthesized distinctive display voice so headlines don't look like default Times/Arial."
+        )
+
+    # 4. Banned AI Slop Copy & Emoji Sparkles
     for phrase in BANNED_SLOP_PHRASES:
         if phrase in lower_text:
-            errors.append(f"Banned AI marketing cliché phrase detected in copy: \"{phrase}\".")
+            errors.append(f"Banned AI marketing cliché phrase detected: \"{phrase}\".")
     if "✨" in full_text or "🚀" in full_text:
         errors.append("AI emoji trope (`✨` or `🚀`) detected in rendered copy.")
 
-    # 4. Structural Slop Signatures (3-equal-card rows, gradient text spans, pill badges, giant blur blobs)
+    # 5. Structural Slop & Broken-Grid Detectors
     if re.search(r"grid-template-columns\s*:\s*repeat\(\s*3\s*,\s*(1fr|minmax\()", full_css) or re.search(r"\b(md:|lg:)?grid-cols-3\b", all_classes):
-        errors.append("Slop layout detected: symmetric 3-equal-column grid (`repeat(3, 1fr)` / `grid-cols-3`). Use asymmetric compound proportions.")
+        errors.append("Slop layout detected: symmetric 3-equal-column grid (`repeat(3, 1fr)` / `grid-cols-3`).")
     if re.search(r"(-webkit-)?background-clip\s*:\s*text", full_css) or "bg-clip-text" in all_classes:
         errors.append("Slop headline trope detected: `background-clip: text` gradient-clipped typography.")
     if parser.prev_tag_before_h1:
@@ -1098,80 +1089,125 @@ def audit_single_file(path: Path, quarantined_fonts: set[str], allowed_fonts: se
     for blur_m in re.finditer(r"blur\(\s*(\d+)px\s*\)", full_css):
         if int(blur_m.group(1)) >= 48:
             errors.append(f"Decorative AI blur-blob detected (`blur({blur_m.group(1)}px)` >= 48px).")
+    if re.search(r"top\s*:\s*1[0-6]px[^}]*left\s*:\s*1[0-6]px", full_css) and re.search(r"bottom\s*:\s*1[0-6]px[^}]*right\s*:\s*1[0-6]px", full_css):
+        errors.append("Broken 4-corner floating HUD box gimmick detected. Use clean, cohesive navigation.")
 
-    # 5. Motion & Polish Craft Laws (Emil-grade engineering floor)
+    # 6. Motion & Craft Floor
     if re.search(r"transition\s*:\s*all\b", full_css) or "transition-all" in all_classes:
-        errors.append("Motion anti-pattern: `transition: all` detected. Transition explicit properties (`transform`, `opacity`, `background-color`, `color`, `border-color`).")
+        errors.append("Motion anti-pattern: `transition: all` detected. Specify explicit properties.")
     if re.search(r"(transition|animation)[^;{}]*\bease-in\b(?!-out)", full_css):
-        errors.append("Motion anti-pattern: `ease-in` used on transition/animation. Use `--ease-out` (`cubic-bezier(...)`).")
+        errors.append("Motion anti-pattern: `ease-in` used on transition/animation. Use `var(--ease-out)`.")
     for dur_m in re.finditer(r"transition(?:-duration)?\s*:[^;{}]*?\b(\d+)(ms|s)\b", full_css):
         val = int(dur_m.group(1)) * (1000 if dur_m.group(2) == "s" else 1)
         if val > 450:
-            errors.append(f"Sluggish UI transition duration detected ({val}ms > 450ms). Keep interactive UI transitions crisp (90ms-260ms).")
+            errors.append(f"Sluggish UI transition duration ({val}ms > 450ms). Keep micro-interactions 90ms-260ms.")
     if ("transition" in full_css or "@keyframes" in full_css) and "prefers-reduced-motion" not in full_css:
-        errors.append("Accessibility/motion floor: CSS uses transitions/keyframes without `@media (prefers-reduced-motion: reduce)`.")
-    if "text-wrap" not in full_css and "text-balance" not in all_classes:
-        warnings.append("Polish recommendation: add `text-wrap: balance` on headings and `text-wrap: pretty` on body copy.")
-    if parser.interactive_count == 0:
-        warnings.append("Zero interactive controls (`<button>`, `<input>`, `<details>`, interactive roles) detected in DOM.")
+        errors.append("Missing `@media (prefers-reduced-motion: reduce)`.")
 
-    font_disp = _extract_css_var(full_css, "--font-display")
-    font_body = _extract_css_var(full_css, "--font-body")
-    surf_val = _extract_css_var(full_css, "--surface") or _extract_css_var(full_css, "--surface-hex")
-    surf_L = _parse_oklch_lightness(surf_val)
+    # Fingerprint metrics for Cross-Preview Homogeneity Gate
+    surf_val = _extract_css_var(full_css, "--surface")
+    oklch_tup = _parse_oklch_tuple(surf_val)
+    radius_val = _extract_css_var(full_css, "--radius")
+    numbered_markers = sum(1 for chunk in parser.text_chunks if re.match(r"^0[1-6](\b|\s|/|\.)", chunk))
+    has_01_02_03 = all(any(re.match(rf"^0{n}(\b|\s|/|\.)", c) for c in parser.text_chunks) for n in (1, 2, 3))
+    mono_rule_uses = len(re.findall(r"var\(\s*--font-mono\s*\)", full_css))
+    has_real_box_shadow = bool(re.search(r"box-shadow\s*:\s*(?!none\b)[^;{}]+", full_css))
 
     return {
         "file": str(path.name),
+        "lines": line_count,
         "passed": len(errors) == 0,
         "errors": errors,
         "warnings": warnings,
         "fingerprint": {
-            "font_display": font_disp,
-            "font_body": font_body,
+            "font_display": font_disp_primary,
+            "font_body": _extract_css_var(full_css, "--font-body").split(",")[0].strip().strip("'\"").lower(),
             "surface_token": surf_val,
-            "surface_lightness_est": surf_L,
+            "surface_oklch": oklch_tup,
+            "radius": radius_val,
+            "has_01_02_03_numbering": has_01_02_03,
+            "numbered_marker_count": numbered_markers,
+            "mono_css_uses": mono_rule_uses,
+            "has_box_shadow": has_real_box_shadow,
             "top_landmarks": parser.top_landmarks[:10],
             "tag_counts": dict(Counter(parser.tags).most_common(8)),
-            "interactive_count": parser.interactive_count,
-            "svg_or_canvas_count": parser.svg_or_canvas_count,
-            "table_or_dl_count": parser.table_or_dl_count,
         },
     }
 
 
 def audit_cross_preview_divergence(reports: list[dict]) -> list[str]:
-    """Verifies that multiple preview files are genuinely divergent in font, color polarity, and DOM structure."""
+    """Blocks shared component tropes, dead-gray clustering, and DOM/font cloning across previews."""
     cross_errors: list[str] = []
     if len(reports) < 2:
         return cross_errors
 
-    # 1. Zero duplicate primary display fonts
-    disp_fonts = [r["fingerprint"]["font_display"].split(",")[0].strip().lower() for r in reports if r["fingerprint"]["font_display"]]
+    # 1. Zero duplicate display fonts
+    disp_fonts = [r["fingerprint"]["font_display"] for r in reports if r["fingerprint"]["font_display"]]
     dupes = [f for f, cnt in Counter(disp_fonts).items() if cnt > 1 and f]
     if dupes:
         cross_errors.append(f"Cross-preview font collision: multiple previews share `--font-display` {dupes}.")
 
-    # 2. Polarity & lightness spread across >= 3 previews
-    lightnesses = [r["fingerprint"]["surface_lightness_est"] for r in reports if r["fingerprint"]["surface_lightness_est"] is not None]
-    if len(lightnesses) >= 3:
-        has_dark = any(L < 0.38 for L in lightnesses)
-        has_light = any(L > 0.72 for L in lightnesses)
-        if not (has_dark and has_light):
+    # 2. Anti-`01 / 02 / 03` Numbered List Monotony (at most 1 preview may use 01/02/03 index markers!)
+    numbered_files = [r["file"] for r in reports if r["fingerprint"]["has_01_02_03_numbering"]]
+    if len(numbered_files) > 1:
+        cross_errors.append(
+            f"Shared `01 / 02 / 03` numbered-list cliché across {len(numbered_files)} previews ({numbered_files})! "
+            "At most ONE preview (`precision-workbench-utility`) may use `01/02/03` index markers."
+        )
+
+    # 3. Anti-Monospace Chrome Monotony (at most 1 preview may use heavy `--font-mono` UI styling!)
+    heavy_mono_files = [r["file"] for r in reports if r["fingerprint"]["mono_css_uses"] >= 3]
+    if len(heavy_mono_files) > 1:
+        cross_errors.append(
+            f"Monospace UI chrome overused across {len(heavy_mono_files)} previews ({heavy_mono_files})! "
+            "Only ONE preview may use `--font-mono` for UI labels/navigation/tables."
+        )
+
+    # 4. Perceptual OKLab Distance & Anti-Dead-Gray Clustering
+    oklchs = [(r["file"], r["fingerprint"]["surface_oklch"]) for r in reports if r["fingerprint"]["surface_oklch"]]
+    dead_grays = [
+        fname for fname, tup in oklchs
+        if tup and (0.72 < tup[0] < 0.975) and tup[1] < 0.014
+    ]
+    if len(dead_grays) > 1:
+        cross_errors.append(
+            f"Washed-out dead-gray background cliché detected across multiple previews ({dead_grays})! "
+            "Use warm tinted paper (`C >= 0.018`), bold chromatic grounds (`C >= 0.042`), and deep dark surfaces."
+        )
+
+    for i in range(len(oklchs)):
+        for j in range(i + 1, len(oklchs)):
+            f1, t1 = oklchs[i]
+            f2, t2 = oklchs[j]
+            lab1 = _oklch_to_oklab(*t1)
+            lab2 = _oklch_to_oklab(*t2)
+            dist = math.sqrt(sum((a - b) ** 2 for a, b in zip(lab1, lab2)))
+            if dist < 0.072:
+                cross_errors.append(
+                    f"Surface color collision (`dE_OKLab = {dist:.3f} < 0.072`) between `{f1}` and `{f2}`!"
+                )
+
+    # 5. Shape (`--radius`) & Surface Depth (`box-shadow`) Diversity across 4 previews
+    if len(reports) >= 4:
+        radii = {r["fingerprint"]["radius"] for r in reports if r["fingerprint"]["radius"]}
+        if len(radii) < 3:
             cross_errors.append(
-                f"Cross-preview color homogeneity: all previews share the same lightness polarity ({lightnesses}). "
-                "Include both dark and light/tinted-ground concepts."
+                f"Shape homogeneity: all previews use nearly identical `--radius` ({sorted(radii)}). "
+                "Span sharp editorial (`0px`), machined (`4px-6px`), tactile (`12px-16px`), and pill/poster radii."
+            )
+        if not any(r["fingerprint"]["has_box_shadow"] for r in reports):
+            cross_errors.append(
+                "Flat wireframe monotony: ZERO previews use layered `box-shadow` elevation! "
+                "The `atmospheric-depth-showcase` preview must render real physical depth & elevation."
             )
 
-    # 3. Structural DOM isomorphism check (catches swapping CSS variables on identical HTML)
+    # 6. DOM Clone Check
     for i in range(len(reports)):
         for j in range(i + 1, len(reports)):
             fp1, fp2 = reports[i]["fingerprint"], reports[j]["fingerprint"]
-            same_landmarks = fp1["top_landmarks"] == fp2["top_landmarks"] and len(fp1["top_landmarks"]) >= 2
-            same_tags = fp1["tag_counts"] == fp2["tag_counts"]
-            if same_landmarks and same_tags:
+            if fp1["top_landmarks"] == fp2["top_landmarks"] and fp1["tag_counts"] == fp2["tag_counts"] and len(fp1["top_landmarks"]) >= 2:
                 cross_errors.append(
-                    f"DOM clone detected: `{reports[i]['file']}` and `{reports[j]['file']}` have identical DOM structure! "
-                    "Each preview must implement its own distinct Entry Mode, Navigation Topology, and DOM architecture."
+                    f"DOM clone detected: `{reports[i]['file']}` and `{reports[j]['file']}` share identical DOM trees!"
                 )
 
     return cross_errors
@@ -1180,7 +1216,9 @@ def audit_cross_preview_divergence(reports: list[dict]) -> list[str]:
 def cmd_audit(args: argparse.Namespace) -> None:
     tf_db = load_json(TYPEFACES_PATH, {})
     quarantined = {x.lower() for x in tf_db.get("quarantined_cliches", [])}
+    body_only = {x.lower() for x in tf_db.get("body_only_workhorses", [])}
     allowed = {x.lower().strip() for x in (args.allow_font or [])}
+    is_preview_batch = len(args.files) >= 3 and not args.full_site
 
     reports = []
     for raw_p in args.files:
@@ -1188,7 +1226,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
         if not p.exists():
             print(json.dumps({"passed": False, "fatal": f"File not found: {p}"}), file=sys.stderr)
             sys.exit(1)
-        reports.append(audit_single_file(p, quarantined, allowed))
+        reports.append(audit_single_file(p, quarantined, body_only, allowed, is_preview_batch))
 
     cross_errors = audit_cross_preview_divergence(reports)
     overall_passed = all(r["passed"] for r in reports) and len(cross_errors) == 0
@@ -1203,37 +1241,34 @@ def cmd_audit(args: argparse.Namespace) -> None:
     sys.exit(0 if overall_passed else 1)
 
 
-# ---------------------------------------------------------------------------
-# CLI Entrypoint
-# ---------------------------------------------------------------------------
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Preset-Free Parametric Design Divergence & Anti-Slop Auditor")
+    parser = argparse.ArgumentParser(description="Preset-Free Parametric Design Divergence & Anti-Slop Auditor (v2)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_div = sub.add_parser("diverge", help="Synthesize 4 maximally distant, preset-free design contracts")
+    p_div = sub.add_parser("diverge", help="Synthesize 4 maximally distant, preset-free design worlds")
     p_div.add_argument("prompt", help="User's website or product prompt")
-    p_div.add_argument("--domain", default=None, help="Optional domain slug for contextual taste memory")
+    p_div.add_argument("--domain", default=None, help="Optional domain slug")
     p_div.add_argument("--seed", type=int, default=None, help="Optional RNG seed")
     p_div.set_defaults(func=cmd_diverge)
 
-    p_fb = sub.add_parser("feedback", help="Record liked/disliked concepts into continuous taste memory")
+    p_fb = sub.add_parser("feedback", help="Record liked/disliked directions into continuous taste memory")
     p_fb.add_argument("--liked", default="", help="Comma-separated liked indices (1..4)")
     p_fb.add_argument("--disliked", default="", help="Comma-separated disliked indices (1..4)")
     p_fb.add_argument("--note", default="", help="Optional qualitative user note")
     p_fb.set_defaults(func=cmd_feedback)
 
-    p_cmp = sub.add_parser("compile", help="Compile winning concept index (1..4) into full-build contract")
-    p_cmp.add_argument("choice", type=int, help="Winning concept index (1-4)")
+    p_cmp = sub.add_parser("compile", help="Compile winning direction index (1..4) into full-build contract")
+    p_cmp.add_argument("choice", type=int, help="Winning direction index (1-4)")
     p_cmp.set_defaults(func=cmd_compile)
 
-    p_sw = sub.add_parser("switcher", help="Generate compare-previews.html iframe switcher for preview-1..4.html")
+    p_sw = sub.add_parser("switcher", help="Generate compare-previews.html iframe switcher")
     p_sw.add_argument("--out", default=".", help="Directory containing preview-1.html .. preview-4.html")
     p_sw.set_defaults(func=cmd_switcher)
 
-    p_aud = sub.add_parser("audit", help="Deterministically audit HTML/CSS files for slop, craft bugs, and DOM cloning")
-    p_aud.add_argument("files", nargs="+", help="One or more HTML files (e.g. preview-1.html .. preview-4.html)")
-    p_aud.add_argument("--allow-font", action="append", default=[], help="Explicitly permit a quarantined font requested by user")
+    p_aud = sub.add_parser("audit", help="Deterministically audit HTML/CSS files for slop, broken fonts, and homogeneity")
+    p_aud.add_argument("files", nargs="+", help="One or more HTML files")
+    p_aud.add_argument("--allow-font", action="append", default=[], help="Permit a specific font requested by user")
+    p_aud.add_argument("--full-site", action="store_true", help="Disable 340-line preview scope cap for final build")
     p_aud.set_defaults(func=cmd_audit)
 
     args = parser.parse_args()

@@ -1,8 +1,8 @@
 # oneshot-design
 
-An Agent Skill (`SKILL.md` + zero-dependency Python parametric synthesis & deterministic auditing engine) that stops AI coding agents from generating **both**:
-1. **1st-Order AI Slop** (`Inter`/`Roboto`, purple-indigo gradients, centered hero + pill badge + 3 equal feature cards).
-2. **2nd-Order "Indie Preset" Slop** (recycling the same 10–12 hardcoded named styles like *"Swiss Editorial"*, *"Neo-Brutalist Zine"*, *"Retro OS98"*, or overexposed starter-pack fonts like `Space Grotesk`, `Playfair Display`, `Fraunces`, and `Plus Jakarta Sans`).
+An Agent Skill (`SKILL.md` + zero-dependency Python parametric synthesis & deterministic auditing engine) that prevents AI coding agents from producing:
+1. **1st-Order AI Slop** (`Inter`/`Roboto`, purple gradients, centered hero + pill badge + 3 equal feature cards).
+2. **2nd-OrderPreset & Wireframe Slop** (recycling 12 named JSON themes, falling back to Arial/Times on `file://`, or rendering 4 washed-out gray `1px` wireframe pages with `01 / 02 / 03` monospace lists and broken CSS Grid boxes).
 
 ## Install
 
@@ -12,15 +12,20 @@ npx skills@latest add Bexx1107/oneshot-design
 
 ---
 
-## How It Works (Zero Hardcoded Style Presets)
+## How v2 Works
 
-Instead of picking 4 options out of a static 12-theme JSON table, `scripts/diverge.py` synthesizes **4 genuinely distinct website contracts** on every run:
+1. **4 Orthogonal Materiality & Atmosphere Worlds (Synthesized Parametrically in OKLCH):**
+   Every `diverge` run samples continuous $[0, 1]^{12}$ vectors via Latin Hypercube + Maximin sampling and synthesizes WCAG-verified (`>= 8.2:1` ink, `>= 4.75:1` muted) tokens across 4 genuinely distinct visual worlds:
+   - **`atmospheric-depth-showcase`** — Deep dark mineral ground, ambient radial lighting, multi-layer `box-shadow` elevation + specular inner highlights, tactile rounded controls (`12px–16px`), and `studio_grotesque` display typography.
+   - **`warm-editorial-publication`** — Authentic warm tinted paper (`C >= 0.020`, never cold gray), expressive `editorial_serif` headlines, flowing magazine prose, pull-quotes/captioned figures, underlined links, and **zero** rectangular card boxes or monospace chrome.
+   - **`bold-chromatic-poster`** — Saturated color-blocked grounds, `architectural_display` faces, custom geometric/illustrative SVG centerpiece, and high-contrast pill/bold buttons.
+   - **`precision-workbench-utility`** — Crisp luminous daylight workspace with an immediate interactive tool above the fold in a 100%-row-aligned grid *(the only slot allowed to use `--font-mono` UI labels or `01 / 02` indices)*.
 
-1. **Continuous 12-Axis Latin Hypercube + Maximin Sampling:** Samples 4 maximally separated vectors in $[0, 1]^{12}$ conditioned on per-domain taste memory (`taste.json`) with exploration jitter.
-2. **Procedural Perceptual Color Science (OKLCH + WCAG Solver):** Computes tinted neutrals and harmonic accents directly in `oklch()` using parabolic chroma scaling and lightness-linked hue shifting, binary-searching sRGB gamut bounds and mathematically verifying WCAG contrast ratios (`>= 8:1` primary ink, `>= 4.65:1` muted ink).
-3. **Metric-Driven Typeface Pairing (400+ Real Measured Fonts):** Pairs `Display` + `Body` + `Mono` typefaces from `data/typefaces.json`—compiled directly from **Google Fonts** (`fonts.google.com/metadata/fonts`) and **Indian Type Foundry's Fontshare API** (`api.fontshare.com/v2/fonts`) optical metrics, with exact valid weights (zero 404 font links), cliché font quarantine, and a 36-font rolling cooldown.
-4. **Orthogonal Functional & Structural Constraints:** Assigns 4 mutually exclusive **Above-the-Fold Entry Modes** (`live-utility-first`, `editorial-argument-lead`, `focal-canvas-hud`, `split-ledger-matrix`), 4 distinct **Navigation Topologies**, 4 **Separation Laws**, and compound proportional grids—guided by a **2×2 Domain Tension Matrix** native to the subject matter.
-5. **Deterministic HTML/CSS Slop & DOM-Clone Auditor (`audit`):** Statically parses generated HTML/CSS files and fails (`exit code 1`) on cliché fonts, AI marketing buzzwords, `repeat(3, 1fr)` / `grid-cols-3` card rows, gradient-clipped headlines, pill badges above `<h1>`, `transition: all`, `ease-in`, missing `prefers-reduced-motion`, or isomorphic DOM cloning across the 4 previews.
+2. **`file://`-Safe Direct HTTPS WOFF2 + Full `latin-ext` (`č / š / ž`) Coverage:**
+   Compiled from **334 real `latin-ext` verified typefaces** across Google Fonts and Indian Type Foundry's Fontshare API (`data/typefaces.json`). Emits direct `https://cdn.fontshare.com/...woff2` `@font-face` rules (avoiding `api.fontshare.com/v2/css`'s protocol-relative `//` URLs that fail on `file://`), blocks MS Office clones (`Caladea`, `Carlito`, `Arimo`, `Tinos`), and bans bland workhorses (`Lora`, `Archivo`) from display headlines.
+
+3. **Deterministic HTML/CSS Slop, Homogeneity & Broken-Layout Auditor (`audit`):**
+   Hard-fails (`exit code 1`) on `file://`-incompatible font links, cliché/workhorse display fonts, `01 / 02 / 03` list monotony (`> 1` preview), `--font-mono` overuse (`> 1` preview), washed-out gray collisions (`dE_OKLab < 0.072`), missing `box-shadow` depth, uniform `--radius`, preview bloat (`> 340` lines), 4-corner HUD gimmicks, `repeat(3, 1fr)` grids, pill badges, gradient text, AI buzzwords, `transition: all`, `ease-in`, missing `prefers-reduced-motion`, and cloned DOM skeletons.
 
 ---
 
@@ -28,33 +33,18 @@ Instead of picking 4 options out of a static 12-theme JSON table, `scripts/diver
 
 ```bash
 # 1. Synthesize 4 preset-free design contracts
-python scripts/diverge.py diverge "bespoke acoustic guitar luthier in Granada"
+python scripts/diverge.py diverge "presentation page for local desktop AI agent"
 
-# 2. Create an interactive 1-4 keyboard/mobile-toggle iframe comparison shell
+# 2. Create an interactive 1-4 keyboard + Desktop/Mobile iframe switcher
 python scripts/diverge.py switcher --out ./previews
 
-# 3. Deterministically audit all 4 previews for slop, craft bugs, and DOM cloning
+# 3. Deterministically audit all 4 previews (enforces <= 340-line focused scope & cross-preview divergence)
 python scripts/diverge.py audit ./previews/preview-1.html ./previews/preview-2.html ./previews/preview-3.html ./previews/preview-4.html
 
-# 4. Update continuous contextual taste memory from user reactions
-python scripts/diverge.py feedback --liked "2" --disliked "1,4" --note "prefer high-contrast light ground"
+# 4. Record user reaction into continuous taste memory
+python scripts/diverge.py feedback --liked "2" --disliked "1,4" --note "love the warm editorial direction"
 
-# 5. Compile winning direction into a locked full-build contract
+# 5. Compile winning direction & audit final full-site build
 python scripts/diverge.py compile 2
-
-# (Optional) Refresh data/typefaces.json from live Google Fonts + Fontshare APIs
-python scripts/build_typefaces.py
-```
-
-## Structure
-
-```text
-.
-├── SKILL.md                   # Agent instructions & 5-step workflow
-├── README.md                  # Documentation & CLI reference
-├── data/
-│   └── typefaces.json         # 400+ real measured Google Fonts & Fontshare optical records
-└── scripts/
-    ├── diverge.py             # Stdlib-only parametric synthesizer, switcher & HTML/CSS auditor
-    └── build_typefaces.py     # Live API compiler for data/typefaces.json
+python scripts/diverge.py audit --full-site ./index.html
 ```

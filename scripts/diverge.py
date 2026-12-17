@@ -753,6 +753,14 @@ def cmd_diverge(args: argparse.Namespace) -> None:
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "prompt": args.prompt,
         "domain": domain,
+        "previews_audited_and_passed": False,
+        "MANDATORY_TURN_1_RULE": (
+            "DO NOT PICK ONE DIRECTION YOURSELF! Even if the user asked for 'a page' or 'a website', "
+            "your Turn 1 deliverable MUST be ALL 4 standalone sites (preview-1.html, preview-2.html, "
+            "preview-3.html, preview-4.html) + compare-previews.html. Pass 4-file `audit`, show "
+            "compare-previews.html to the user, and STOP YOUR TURN to wait for their choice (1-4). "
+            "`compile` is locked until 4-file `audit` passes."
+        ),
         "preview_scope_law": (
             "CRITICAL: Each preview-1..4.html MUST be a focused, ultra-polished 1-screen to 1.4-screen "
             "(100svh-140svh, <= 340 lines) prototype—NOT a rushed 500-line multi-section page! Spend 100% "
@@ -822,6 +830,16 @@ def cmd_compile(args: argparse.Namespace) -> None:
     session = load_json(SESSION_PATH, {})
     if not session:
         print("Error: No active session found. Run `diverge` first.", file=sys.stderr)
+        sys.exit(1)
+
+    if not session.get("previews_audited_and_passed"):
+        print(
+            "ERROR [4-SITE GATE LOCKED]: You CANNOT run `compile` before building and passing `audit` on ALL 4 sites!\n"
+            "  1. Build preview-1.html, preview-2.html, preview-3.html, and preview-4.html + run `switcher`.\n"
+            "  2. Run `python scripts/diverge.py audit <dir>/preview-1.html <dir>/preview-2.html <dir>/preview-3.html <dir>/preview-4.html` until `overall_passed: true`.\n"
+            "  3. Open `compare-previews.html` and STOP YOUR TURN so the user can choose 1, 2, 3, or 4 — NEVER pick a direction yourself!",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     matches = [c for c in session["concepts"] if c["index"] == args.choice]
@@ -1218,7 +1236,34 @@ def cmd_audit(args: argparse.Namespace) -> None:
     quarantined = {x.lower() for x in tf_db.get("quarantined_cliches", [])}
     body_only = {x.lower() for x in tf_db.get("body_only_workhorses", [])}
     allowed = {x.lower().strip() for x in (args.allow_font or [])}
-    is_preview_batch = len(args.files) >= 3 and not args.full_site
+
+    if not args.full_site and len(args.files) != 4:
+        print(
+            json.dumps({
+                "overall_passed": False,
+                "fatal": (
+                    f"4-SITE GATE: Preview audit requires ALL 4 files (`preview-1.html` .. `preview-4.html`), "
+                    f"got {len(args.files)}. Build all 4 divergent sites first! "
+                    "(Only pass `--full-site` AFTER the user has reviewed the 4 previews and chosen 1-4.)"
+                ),
+            }, indent=2),
+        )
+        sys.exit(1)
+
+    session = load_json(SESSION_PATH, {})
+    if args.full_site and session and not session.get("previews_audited_and_passed"):
+        print(
+            json.dumps({
+                "overall_passed": False,
+                "fatal": (
+                    "4-SITE GATE VIOLATION: `--full-site` cannot be audited before the 4 previews "
+                    "(`preview-1.html` .. `preview-4.html`) have been built, audited, and shown to the user!"
+                ),
+            }, indent=2),
+        )
+        sys.exit(1)
+
+    is_preview_batch = not args.full_site
 
     reports = []
     for raw_p in args.files:
@@ -1231,11 +1276,21 @@ def cmd_audit(args: argparse.Namespace) -> None:
     cross_errors = audit_cross_preview_divergence(reports)
     overall_passed = all(r["passed"] for r in reports) and len(cross_errors) == 0
 
+    if is_preview_batch and overall_passed and session:
+        session["previews_audited_and_passed"] = True
+        session["verified_preview_files"] = [str(Path(f).resolve()) for f in args.files]
+        save_json(SESSION_PATH, session)
+
     result = {
         "overall_passed": overall_passed,
         "files_audited": len(reports),
         "cross_preview_errors": cross_errors,
         "file_reports": reports,
+        "next_required_action": (
+            "Open compare-previews.html and STOP YOUR TURN NOW. Ask the user to pick 1, 2, 3, or 4. DO NOT run `compile` until the user replies!"
+            if (is_preview_batch and overall_passed)
+            else ("Fix all errors above and re-run 4-file `audit`." if not overall_passed else "Full-site audit passed.")
+        ),
     }
     print(json.dumps(result, indent=2))
     sys.exit(0 if overall_passed else 1)

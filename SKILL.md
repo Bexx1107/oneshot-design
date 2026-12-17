@@ -10,7 +10,17 @@ description: >
   and AI slop.
 ---
 
-# oneshot-design — Preset-Free Parametric Web Design System
+# oneshot-design — 4-Way Parametric Web Design System
+
+## MANDATORY TURN-1 GATE: ALWAYS DELIVER ALL 4 SITES FIRST — NEVER PICK 1 YOURSELF!
+
+Even when the user asks for *"a presentation page"*, *"a landing page"*, or *"a website"* (singular):
+1. **Turn 1 MUST deliver ALL 4 standalone sites** (`preview-1.html`, `preview-2.html`, `preview-3.html`, `preview-4.html`) + `compare-previews.html`.
+2. **NEVER pick one of the 4 directions yourself** (e.g. never write *"Chosen direction: 2"* in `BRIEF.md` on Turn 1) and **NEVER jump straight to building a single `index.html`**.
+3. **`diverge.py compile` and `audit --full-site` are physically locked in code** until all 4 preview files pass `diverge.py audit`.
+4. **HARD STOP AFTER STEP 3:** Once `audit` passes on all 4 previews, open/present `compare-previews.html` and **END YOUR TURN IMMEDIATELY** so the user can inspect all 4 sites and reply with their choice (`1`, `2`, `3`, or `4`). Only run Step 4 (`compile` + full multi-section `index.html`) in the **next** turn after the user responds!
+
+---
 
 Never build generic centered-hero + 3-card + purple-gradient templates (**1st-order slop**).
 Never swap in pre-baked named styles or build 4 flat gray `1px` wireframe tables with `01 / 02 / 03` monospace labels (**2nd-order / wireframe slop**).
@@ -70,11 +80,14 @@ python scripts/diverge.py audit <preview_dir>/preview-1.html <preview_dir>/previ
 - Dead-gray surface clustering (`#E7E5E5` / `#F4F5F5`), perceptual color collisions (`dE_OKLab < 0.072`), flat wireframe monotony (missing `box-shadow` depth), or uniform `--radius`
 - Preview bloat (`> 340` lines), 4-corner HUD box gimmicks, `repeat(3, 1fr)` / `grid-cols-3` cards, pill badges above `<h1>`, gradient-clipped headlines, AI buzzwords/`✨`, `transition: all`, `ease-in`, missing `prefers-reduced-motion`, or cloned DOM trees
 
-Fix every reported error and re-run `audit` until `"overall_passed": true`. Then present `compare-previews.html` and ask the user which direction (`1`–`4`) to take forward or steer.
+Fix every reported error and re-run `audit` until `"overall_passed": true`.
+
+### HARD STOP — END YOUR TURN HERE!
+Once `"overall_passed": true`, open/present `compare-previews.html` (with a 1-line summary of each of the 4 sites) and **STOP CALLING TOOLS / END YOUR RESPONSE**. Wait for the user to tell you which of the 4 sites (`1`–`4`) they want to expand or tweak. **DO NOT proceed to Step 4 in the same turn!**
 
 ---
 
-### Step 4: Steer, Compile & Build the Full Website
+### Step 4: Steer, Compile & Build the Full Website (ONLY After User Replies!)
 1. Log user feedback into continuous taste memory:
    ```bash
    python scripts/diverge.py feedback --liked "<indices>" --disliked "<indices>" --note "<user note>"

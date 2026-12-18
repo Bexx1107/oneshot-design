@@ -1,15 +1,15 @@
 {
-  "total": 307,
-  "fontshare_studio_exclusive": 37,
+  "total": 302,
+  "fontshare_studio_exclusive": 32,
   "google_latin_ext": 270,
   "display_voices": {
     "editorial_serif": 52,
     "studio_grotesque": 24,
-    "humanist_craft": 17,
-    "architectural_display": 73
+    "humanist_craft": 16,
+    "architectural_display": 69
   },
-  "display_capable": 166,
-  "body_capable": 186,
+  "display_capable": 161,
+  "body_capable": 184,
   "mono_capable": 30,
   "quarantined_cliches": [
     "arimo",
@@ -147,6 +147,40 @@
       }
     },
     {
+      "family": "Gambetta",
+      "provider": "fontshare",
+      "slug": "gambetta",
+      "category": "serif",
+      "display_voice": "editorial_serif",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/54LXI2OCUZKIGXGLIPZLVAKCWLEVCWJ5/SMBRL4FXBYZFKSDA2XRPY55FMWX246T3/XV7ESZCVQJEU7XKHJW4AOX3XECHBBT2B.woff2",
+        "400": "https://cdn.fontshare.com/wf/UZPXFLPCL3LPXEMLR5DTVJKV74OXXAV4/6OFIA3NPHGHWKE52SKZL7EQ4WH22JUMB/ODDSCHC7OZCRRQJDJV5LMJKTGF7URFO4.woff2",
+        "500": "https://cdn.fontshare.com/wf/LTP7L3IV35TGGKXISPM35MXAMA7PX7BF/JOULNGXDDVVIJYXX35DI2FQJG2H4EOGJ/UMQTMTAEPCAFNEJDVEURBIXJENGOHOWO.woff2",
+        "600": "https://cdn.fontshare.com/wf/65DOO47KPW62HT2XE74NDRJWHMMD66TW/5PVPZKX2K4M6LDOCQUGGRQ7DLAVNXB2D/6KRVTMHEY26GBVOWXYL6F3ZLGUXE5ZD5.woff2",
+        "700": "https://cdn.fontshare.com/wf/WOIRGZ7T5ERZLQWEZC5Y5LLHOCZXTMCM/R2YNHTDIDGFZLQWUMMIJSSFU2CUMQYZ5/RMBKFTS6UFOXVBCL3EVCXLWRQBA3PN4K.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": false,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 1.0,
+        "width": 0.877,
+        "thickness": 0.5,
+        "expressiveness": 0.61,
+        "line_height": 1.15
+      }
+    },
+    {
       "family": "General Sans",
       "provider": "fontshare",
       "slug": "general-sans",
@@ -183,112 +217,6 @@
       }
     },
     {
-      "family": "Rowan",
-      "provider": "fontshare",
-      "slug": "rowan",
-      "category": "serif",
-      "display_voice": "humanist_craft",
-      "fallback": "serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/V3A3UUWTL4HXD3T7OTIZSZG57LEZ54HN/IUR4DXNC2C3VSTLYZAZTL4BJYZJOWHSQ/LQ3WIRSTWTSLOR3GNYGRDOS4QMNO4K7R.woff2",
-        "400": "https://cdn.fontshare.com/wf/EJ75J347NNXMVYYDNYGPENXJVMYRZQBR/7NEP2R36W6ZEC37IAGHA3ED4JCAVNQTN/6VXKNERFU5ZN2BGRRBKJM44S3OWVP6B3.woff2",
-        "500": "https://cdn.fontshare.com/wf/IHGIPFQF6M7ONMAM5BDKT2Y4MCSHH7A2/7PEOG3AFZRM7FACJFNF344IG446YSBQY/YYPZMCVKUFAQNYZ3XIAMCXDQHGYBIJ5V.woff2",
-        "600": "https://cdn.fontshare.com/wf/WIBYGROXA7RCS45VJ47FEJKR5JE4ZOWK/KUMYKUMHUNIL2S2IFFMHEX3KONHQHEE4/YD64V4X2IZGM5LZMCIXYWHDV2IRLIY3S.woff2",
-        "700": "https://cdn.fontshare.com/wf/6ZWAU4CIRD5SOLBZUWO23WQPDXOWMFF6/D22DM3OUQVHMQHGL4AC7V5EEHURH7FKH/IC5DDU5MQQOFLAAYBIKFK36YH6AHJS42.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.766,
-        "thickness": 0.5,
-        "expressiveness": 0.324,
-        "line_height": 1.186
-      }
-    },
-    {
-      "family": "Gambetta",
-      "provider": "fontshare",
-      "slug": "gambetta",
-      "category": "serif",
-      "display_voice": "editorial_serif",
-      "fallback": "serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/54LXI2OCUZKIGXGLIPZLVAKCWLEVCWJ5/SMBRL4FXBYZFKSDA2XRPY55FMWX246T3/XV7ESZCVQJEU7XKHJW4AOX3XECHBBT2B.woff2",
-        "400": "https://cdn.fontshare.com/wf/UZPXFLPCL3LPXEMLR5DTVJKV74OXXAV4/6OFIA3NPHGHWKE52SKZL7EQ4WH22JUMB/ODDSCHC7OZCRRQJDJV5LMJKTGF7URFO4.woff2",
-        "500": "https://cdn.fontshare.com/wf/LTP7L3IV35TGGKXISPM35MXAMA7PX7BF/JOULNGXDDVVIJYXX35DI2FQJG2H4EOGJ/UMQTMTAEPCAFNEJDVEURBIXJENGOHOWO.woff2",
-        "600": "https://cdn.fontshare.com/wf/65DOO47KPW62HT2XE74NDRJWHMMD66TW/5PVPZKX2K4M6LDOCQUGGRQ7DLAVNXB2D/6KRVTMHEY26GBVOWXYL6F3ZLGUXE5ZD5.woff2",
-        "700": "https://cdn.fontshare.com/wf/WOIRGZ7T5ERZLQWEZC5Y5LLHOCZXTMCM/R2YNHTDIDGFZLQWUMMIJSSFU2CUMQYZ5/RMBKFTS6UFOXVBCL3EVCXLWRQBA3PN4K.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": false,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.61,
-        "line_height": 1.15
-      }
-    },
-    {
-      "family": "Technor",
-      "provider": "fontshare",
-      "slug": "technor",
-      "category": "sans",
-      "display_voice": "architectural_display",
-      "fallback": "sans-serif",
-      "weights": [
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        900
-      ],
-      "woff2_files": {
-        "200": "https://cdn.fontshare.com/wf/3JSP7EUBMKB5VFTQHQQRMCTITT4UR7TW/QW2F5WPZCOKGB6XZGBYCEV4CNLFOI4IM/X2KXO4RSGJK3OCU3MWE6ISYTAG2SG4PD.woff2",
-        "300": "https://cdn.fontshare.com/wf/JUUEBSMZVXJ6I7B3I6GNSFFSK4FCNQAP/YAJBJYJB7SLDKHW27QPSJTUI5SHEC6PO/4W3C6YEZFM46SGQOVM7ZAFLE7R7ZSH3W.woff2",
-        "400": "https://cdn.fontshare.com/wf/NF4IWRA6PNPPIYDTGS5XRNNMVEGVLZIX/DRSFIAYLKTCDDRGPFVNKKZB2FQOWN2HB/JCAROJ7ESNRN2KMIVGFFBB2ZPRGTA24L.woff2",
-        "500": "https://cdn.fontshare.com/wf/CJ3XQVIZSRO52PWM6W6GTGX5AWN4M5XL/L2V5FYPUD5V63QKTSZRFX5TXNYFA5KU3/5MAYRGCMTMRCXUVBL7YAI7HRIFOKW24L.woff2",
-        "600": "https://cdn.fontshare.com/wf/2RR55QNKFIVA2DCEDQJRXWOZKE4YYPU4/RZDLLS5TODK64HYRKXCPMNO6XI7GKFTY/DLYUQXINIV7BZZYOIGWGWXKAW6FHXPI6.woff2",
-        "700": "https://cdn.fontshare.com/wf/RZYHTNGMAM277HHQBAANMAMZAK2RASOJ/ZMFNEW255W5MH35ANX3VS4OA2VGPLJ6V/MRUFJCB2XBGJKEWAZRVXWUXXFT2Z7TDZ.woff2",
-        "900": "https://cdn.fontshare.com/wf/2D4THMSKJGRDCBT6A6VWG4SNWKTAS3I2/KYTPQO6L7FPQHAZ4NUY6LX3ZE4BITSGS/2QZ2ZOKTT7SJC5TJNAK23KA3JCADVWDL.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": false,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.358,
-        "line_height": 1.15
-      }
-    },
-    {
       "family": "Synonym",
       "provider": "fontshare",
       "slug": "synonym",
@@ -321,6 +249,40 @@
         "width": 0.766,
         "thickness": 0.5,
         "expressiveness": 0.224,
+        "line_height": 1.186
+      }
+    },
+    {
+      "family": "Rowan",
+      "provider": "fontshare",
+      "slug": "rowan",
+      "category": "serif",
+      "display_voice": "humanist_craft",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/V3A3UUWTL4HXD3T7OTIZSZG57LEZ54HN/IUR4DXNC2C3VSTLYZAZTL4BJYZJOWHSQ/LQ3WIRSTWTSLOR3GNYGRDOS4QMNO4K7R.woff2",
+        "400": "https://cdn.fontshare.com/wf/EJ75J347NNXMVYYDNYGPENXJVMYRZQBR/7NEP2R36W6ZEC37IAGHA3ED4JCAVNQTN/6VXKNERFU5ZN2BGRRBKJM44S3OWVP6B3.woff2",
+        "500": "https://cdn.fontshare.com/wf/IHGIPFQF6M7ONMAM5BDKT2Y4MCSHH7A2/7PEOG3AFZRM7FACJFNF344IG446YSBQY/YYPZMCVKUFAQNYZ3XIAMCXDQHGYBIJ5V.woff2",
+        "600": "https://cdn.fontshare.com/wf/WIBYGROXA7RCS45VJ47FEJKR5JE4ZOWK/KUMYKUMHUNIL2S2IFFMHEX3KONHQHEE4/YD64V4X2IZGM5LZMCIXYWHDV2IRLIY3S.woff2",
+        "700": "https://cdn.fontshare.com/wf/6ZWAU4CIRD5SOLBZUWO23WQPDXOWMFF6/D22DM3OUQVHMQHGL4AC7V5EEHURH7FKH/IC5DDU5MQQOFLAAYBIKFK36YH6AHJS42.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": true,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 1.0,
+        "width": 0.766,
+        "thickness": 0.5,
+        "expressiveness": 0.324,
         "line_height": 1.186
       }
     },
@@ -468,38 +430,6 @@
         "thickness": 0.5,
         "expressiveness": 0.243,
         "line_height": 1.167
-      }
-    },
-    {
-      "family": "Expose",
-      "provider": "fontshare",
-      "slug": "expose",
-      "category": "sans",
-      "display_voice": "architectural_display",
-      "fallback": "sans-serif",
-      "weights": [
-        400,
-        500,
-        700,
-        900
-      ],
-      "woff2_files": {
-        "400": "https://cdn.fontshare.com/wf/CUT6L56NHJKAMTP6AAEYBBWHJ7VLIV7W/ASC2L375KFOC6LHNABALQSNN7HLSY2RI/JIGE53G2RNTVRSKPJ23ZS4AOXQCWXRG4.woff2",
-        "500": "https://cdn.fontshare.com/wf/J3LX5LMP7XMQHECJWMEWVEZLKC7RIKKJ/PPYWP4SJM2A3HWRMFUI6FIWTTWLT54JK/2US2T5LYAWWFCKP6EGKGH5X3AFCUOBAE.woff2",
-        "700": "https://cdn.fontshare.com/wf/6IQBC5USIARCP3XUCQOMJ3VH3F3ZWKB2/WQ7VQ2NCXRUSCAE5PSYXL4G6XQIYWPOM/GUBPVHHFGARD7T6LWHNQE7MCH3PMXZ7C.woff2",
-        "900": "https://cdn.fontshare.com/wf/FD7BK25THUDLHQUCOZ7P7RABC2AFDRCZ/P22PCWACPZOVEUJE57H5LM22POB5NK2Y/3UF6QRVJ77X33ZGBX4HCOBKOKATXDMOH.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.776,
-        "thickness": 0.5,
-        "expressiveness": 0.252,
-        "line_height": 1.158
       }
     },
     {
@@ -923,40 +853,6 @@
       }
     },
     {
-      "family": "Bonny",
-      "provider": "fontshare",
-      "slug": "bonny",
-      "category": "serif",
-      "display_voice": "humanist_craft",
-      "fallback": "serif",
-      "weights": [
-        100,
-        300,
-        400,
-        500,
-        700
-      ],
-      "woff2_files": {
-        "100": "https://cdn.fontshare.com/wf/MHFDJS6MVWLPWIQSQAT5X4Q7OZRIMFHV/4JRORKO5YDWLLTCHIRR2JJFRCFU4MWSF/X2P4PI5ID6PPLWXQ6M24K3EMN7BWPY3S.woff2",
-        "300": "https://cdn.fontshare.com/wf/45K6SNT3ZP7P4C3XXV6JTV3WO22NSOQK/5YOTUF3XODAVRT5CH2APUNKARL2O7OOO/T6HDSSPAFZI3JERC73DCTKMVHT4AH2G2.woff2",
-        "400": "https://cdn.fontshare.com/wf/AG6QG7FHAEVDKFUVQI74UJNPIUIME6ZL/DLJCIGBUV5C2CKF4VAKQEQU4BYSBGDOJ/K4WM2XCCNWATUKRUC45COB2XDN52TUYD.woff2",
-        "500": "https://cdn.fontshare.com/wf/QUUFXN4SI535SFEFAH2RXEGYGRN3LAJH/HCD6CG6ZYEB2YZZVJTG37G5VE3XUCMUR/3LWNDZX7GKDA6F23JNKWTOATL5636NFF.woff2",
-        "700": "https://cdn.fontshare.com/wf/WON4DLF7543VWEEJYTPJYIR577RRLDUJ/KGIXYEFWOEJU3VCSKA62ZVKS46EFHP75/V6D52R6BLS7NWVT43T2QEVIGKASQC35W.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.32,
-        "line_height": 1.19
-      }
-    },
-    {
       "family": "Bevellier",
       "provider": "fontshare",
       "slug": "bevellier",
@@ -994,40 +890,6 @@
         "thickness": 0.5,
         "expressiveness": 0.614,
         "line_height": 1.15
-      }
-    },
-    {
-      "family": "Erode",
-      "provider": "fontshare",
-      "slug": "erode",
-      "category": "serif",
-      "display_voice": "humanist_craft",
-      "fallback": "serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/SQTWW7277QQCMVLHJNNVTLBRNZY4GD2T/WOBS3DQINSMRW7W3SUWMF6MRPLXWHHXR/IV53KIDERL5VZNKHLNGO3Y3ARYXZDX7F.woff2",
-        "400": "https://cdn.fontshare.com/wf/6F76RMHFNUMAWUR6FGCXVQGFZMKZHHLB/F5HOKHQFYHQHSI7YYDIPL5ZJMWQYM6CT/SMFAKKZYPUS6JMKLX3YWBR33XTVQTN5D.woff2",
-        "500": "https://cdn.fontshare.com/wf/L3KUL2HSHIWQ5KJC2X2XEI4K2CVI23EN/BG3KS4N3WIOZY5QD635C3DVWM7NWSE3Q/RPYYUUA6FJVWJIL3CQP3LGB33YXVOOUV.woff2",
-        "600": "https://cdn.fontshare.com/wf/D7VESJV4FFHSHNE2EEZ6KB4HZX56LNL6/FTJIXQI4AA2BQVKSC2JJO2XDBG3WG7YU/AL47FDSJFHTXHQ4H2QPW6HPE5NZMJPEX.woff2",
-        "700": "https://cdn.fontshare.com/wf/W4KADQUTXSBS5JFKL5R6O3OD5Y2HUMPK/FUANNLITZ24BKB6NQZP3QPJP2PCYZG4I/4MK6ECKUA53PDOTLFHJC57TECDKREBGM.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.623,
-        "thickness": 0.5,
-        "expressiveness": 0.347,
-        "line_height": 1.163
       }
     },
     {
@@ -1101,6 +963,74 @@
       }
     },
     {
+      "family": "Erode",
+      "provider": "fontshare",
+      "slug": "erode",
+      "category": "serif",
+      "display_voice": "humanist_craft",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/SQTWW7277QQCMVLHJNNVTLBRNZY4GD2T/WOBS3DQINSMRW7W3SUWMF6MRPLXWHHXR/IV53KIDERL5VZNKHLNGO3Y3ARYXZDX7F.woff2",
+        "400": "https://cdn.fontshare.com/wf/6F76RMHFNUMAWUR6FGCXVQGFZMKZHHLB/F5HOKHQFYHQHSI7YYDIPL5ZJMWQYM6CT/SMFAKKZYPUS6JMKLX3YWBR33XTVQTN5D.woff2",
+        "500": "https://cdn.fontshare.com/wf/L3KUL2HSHIWQ5KJC2X2XEI4K2CVI23EN/BG3KS4N3WIOZY5QD635C3DVWM7NWSE3Q/RPYYUUA6FJVWJIL3CQP3LGB33YXVOOUV.woff2",
+        "600": "https://cdn.fontshare.com/wf/D7VESJV4FFHSHNE2EEZ6KB4HZX56LNL6/FTJIXQI4AA2BQVKSC2JJO2XDBG3WG7YU/AL47FDSJFHTXHQ4H2QPW6HPE5NZMJPEX.woff2",
+        "700": "https://cdn.fontshare.com/wf/W4KADQUTXSBS5JFKL5R6O3OD5Y2HUMPK/FUANNLITZ24BKB6NQZP3QPJP2PCYZG4I/4MK6ECKUA53PDOTLFHJC57TECDKREBGM.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": true,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 1.0,
+        "width": 0.623,
+        "thickness": 0.5,
+        "expressiveness": 0.347,
+        "line_height": 1.163
+      }
+    },
+    {
+      "family": "Plein",
+      "provider": "fontshare",
+      "slug": "plein",
+      "category": "sans",
+      "display_voice": "studio_grotesque",
+      "fallback": "sans-serif",
+      "weights": [
+        300,
+        400,
+        500,
+        700,
+        900
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/I7B77Y5EXENYKOPCCIHY6G3IMY2GWKPE/AJBNJP4E4YX3GPYJQP34CKS7V24H63LX/PTDEYSNMFHSKPTJYUDB5NT6GPYNVMFOL.woff2",
+        "400": "https://cdn.fontshare.com/wf/KPP7PTIEVUFOAIUHFEZR32CC7MXUW4FO/SZUYWFM6G5VZGDODRNW3WTVNTZLUYT7T/PKLORZOG2NRJL4UEJVYU334KLICDN2UW.woff2",
+        "500": "https://cdn.fontshare.com/wf/LXBUVZ5GZM5VXMNBQTPWRERAJDBJJQRQ/VIZHC2BL4P47U6NUECP6HVLUHOMK4GNB/MNGXIZV722WRVVTC4EPCRCSLLB6OX4ZV.woff2",
+        "700": "https://cdn.fontshare.com/wf/MWTPXBQEIUM3HZSV5S7ELGRLSIE2PQWW/RIGN2UZVGZVE3KGJ7KUOAKK43ZYFMRFV/RDZVZJY7FMJJ4X6FSXLIXD57DCCWLB7A.woff2",
+        "900": "https://cdn.fontshare.com/wf/36DPRUSR7CTYT7H4AII2LFWUCUF34CG2/W7QIKH2GMJXGAO6PJ45CTJN6NB3YVVKU/Y2D4GNO2UQ5RKL4HM4YSLRJG7GIIDZON.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": true,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 0.0,
+        "width": 0.877,
+        "thickness": 0.5,
+        "expressiveness": 0.267,
+        "line_height": 1.15
+      }
+    },
+    {
       "family": "Zodiak",
       "provider": "fontshare",
       "slug": "zodiak",
@@ -1134,6 +1064,74 @@
         "thickness": 0.5,
         "expressiveness": 0.353,
         "line_height": 1.157
+      }
+    },
+    {
+      "family": "Recia",
+      "provider": "fontshare",
+      "slug": "recia",
+      "category": "serif",
+      "display_voice": "humanist_craft",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/EP4WIJOZPPBZK45EOCTPU5VINP5ZCHML/KZSXKJ4OJZ523SRRX6MMVXFNYKBXNRHK/C7OPE6SKCLHRIR66VBAFUEISDQNN7NYV.woff2",
+        "400": "https://cdn.fontshare.com/wf/EKDHFA4MOYSEQZ5LG2FYZ7GAQBIWU2OL/ZPCLM6EWF2NHNYTV2CI37X2H5DIZZOAE/7XCHJ2FE6VSSCGPUIM7FUFFMDGQZLWVU.woff2",
+        "500": "https://cdn.fontshare.com/wf/4MYQ6SZYXY7R24PWTWBCGJ5AO2EDR3JN/ZYFYHBM6EBDRGCC2Z6U7KKNLHUBDN4BD/YNLBEMQ7XP3SU43UWNDZAIPS34435QDM.woff2",
+        "600": "https://cdn.fontshare.com/wf/PBY56LM5FFEBDIZDNUUO76YQXDZJGC42/2CTKRJA5DZMZ47NTYGQOXKSH3D32R4QS/GPQV7JYHDGWFCQ75A2JN2FRBNZESM3IN.woff2",
+        "700": "https://cdn.fontshare.com/wf/UCVFHWZFI6VWYBJNGRULXP6L77MDNSO7/JI5ONTUPXCI7TK6W6MKI47NHH5YP6XBV/OWV5NCA5735TAGOQ3FYUNIHLKYJVZ6LI.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": true,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 1.0,
+        "width": 0.877,
+        "thickness": 0.5,
+        "expressiveness": 0.337,
+        "line_height": 1.207
+      }
+    },
+    {
+      "family": "Trench Slab",
+      "provider": "fontshare",
+      "slug": "trench-slab",
+      "category": "slab",
+      "display_voice": "architectural_display",
+      "fallback": "serif",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "woff2_files": {
+        "300": "https://cdn.fontshare.com/wf/N4KCQKADUXAOJ7T5BLGFGZLJB23FEHEU/3S3QZ55UA6UKZF7AWZDKLFDA3BTB7A4D/643AI6HSF63SSQLYW2BEA4FXI6LSE3YP.woff2",
+        "400": "https://cdn.fontshare.com/wf/6XZDH4IYEWC2PVM2AS3YMI54JWZHM7I5/WPBU7UNP2YPRLRHEUXILU3R7NTOQBMHP/S7RGXL3UNV2KEBFGXPUQ2MUTZNAWW2QS.woff2",
+        "500": "https://cdn.fontshare.com/wf/IE6ORASA656TUVLAME34ZXDNFUFGZMQQ/XAW34GR46MRT6USFWWB2DB3GTK7CA6QE/2TGRWF4YN6NABK6ILNKOVEKPMETI5DAT.woff2",
+        "600": "https://cdn.fontshare.com/wf/TBPY7224OHOQTKCUDPPENW5SOBRIVH5U/H6OR66C3P35QMUQAHWHMOYRGTUNKUHS7/3AWNFIOPVJYZAPYDNA2VIZV6IPAL4AAC.woff2",
+        "700": "https://cdn.fontshare.com/wf/PXIVKALRLMP6WKDL26RB7UENDPE7CAGY/XANA3VW7A7XDGVUQFMQYVBK4DNXHMZAZ/5CYW7XHU27PPI4CLZVTX3DHT2OV6B7KG.woff2"
+      },
+      "has_italic": false,
+      "variable_axes": [],
+      "can_body": false,
+      "can_display": true,
+      "can_mono": false,
+      "metrics": {
+        "serifness": 0.6,
+        "width": 0.766,
+        "thickness": 0.5,
+        "expressiveness": 0.424,
+        "line_height": 1.15
       }
     },
     {
@@ -1240,160 +1238,6 @@
         "thickness": 0.5,
         "expressiveness": 0.24,
         "line_height": 1.17
-      }
-    },
-    {
-      "family": "Recia",
-      "provider": "fontshare",
-      "slug": "recia",
-      "category": "serif",
-      "display_voice": "humanist_craft",
-      "fallback": "serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/EP4WIJOZPPBZK45EOCTPU5VINP5ZCHML/KZSXKJ4OJZ523SRRX6MMVXFNYKBXNRHK/C7OPE6SKCLHRIR66VBAFUEISDQNN7NYV.woff2",
-        "400": "https://cdn.fontshare.com/wf/EKDHFA4MOYSEQZ5LG2FYZ7GAQBIWU2OL/ZPCLM6EWF2NHNYTV2CI37X2H5DIZZOAE/7XCHJ2FE6VSSCGPUIM7FUFFMDGQZLWVU.woff2",
-        "500": "https://cdn.fontshare.com/wf/4MYQ6SZYXY7R24PWTWBCGJ5AO2EDR3JN/ZYFYHBM6EBDRGCC2Z6U7KKNLHUBDN4BD/YNLBEMQ7XP3SU43UWNDZAIPS34435QDM.woff2",
-        "600": "https://cdn.fontshare.com/wf/PBY56LM5FFEBDIZDNUUO76YQXDZJGC42/2CTKRJA5DZMZ47NTYGQOXKSH3D32R4QS/GPQV7JYHDGWFCQ75A2JN2FRBNZESM3IN.woff2",
-        "700": "https://cdn.fontshare.com/wf/UCVFHWZFI6VWYBJNGRULXP6L77MDNSO7/JI5ONTUPXCI7TK6W6MKI47NHH5YP6XBV/OWV5NCA5735TAGOQ3FYUNIHLKYJVZ6LI.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 1.0,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.337,
-        "line_height": 1.207
-      }
-    },
-    {
-      "family": "Stardom",
-      "provider": "fontshare",
-      "slug": "stardom",
-      "category": "display",
-      "display_voice": "architectural_display",
-      "fallback": "sans-serif",
-      "weights": [
-        400
-      ],
-      "woff2_files": {
-        "400": "https://cdn.fontshare.com/wf/55LJGATMQKPK2BTD7N2IXUHALPWNZDNS/GHNSWJKY6KQGQZNHIGVGKP3PVRORBVBW/NPPNOUBFWCNOP7IJUAHBBDRSDI2ZAE7F.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": false,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.1,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.593,
-        "line_height": 1.15
-      }
-    },
-    {
-      "family": "Segment",
-      "provider": "fontshare",
-      "slug": "segment",
-      "category": "display",
-      "display_voice": "architectural_display",
-      "fallback": "sans-serif",
-      "weights": [
-        400
-      ],
-      "woff2_files": {
-        "400": "https://cdn.fontshare.com/wf/VZF4NDVQCSRS7EZER7OOWF4WF2ELJH3U/ISIH5XZT5TGQI5UT6U7JDNNKRM6ZQU3X/PUEYM6L6KPQBGIMX4UCVI5GTMQ6PFHBC.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": false,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.1,
-        "width": 1.0,
-        "thickness": 0.5,
-        "expressiveness": 0.84,
-        "line_height": 1.15
-      }
-    },
-    {
-      "family": "Trench Slab",
-      "provider": "fontshare",
-      "slug": "trench-slab",
-      "category": "slab",
-      "display_voice": "architectural_display",
-      "fallback": "serif",
-      "weights": [
-        300,
-        400,
-        500,
-        600,
-        700
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/N4KCQKADUXAOJ7T5BLGFGZLJB23FEHEU/3S3QZ55UA6UKZF7AWZDKLFDA3BTB7A4D/643AI6HSF63SSQLYW2BEA4FXI6LSE3YP.woff2",
-        "400": "https://cdn.fontshare.com/wf/6XZDH4IYEWC2PVM2AS3YMI54JWZHM7I5/WPBU7UNP2YPRLRHEUXILU3R7NTOQBMHP/S7RGXL3UNV2KEBFGXPUQ2MUTZNAWW2QS.woff2",
-        "500": "https://cdn.fontshare.com/wf/IE6ORASA656TUVLAME34ZXDNFUFGZMQQ/XAW34GR46MRT6USFWWB2DB3GTK7CA6QE/2TGRWF4YN6NABK6ILNKOVEKPMETI5DAT.woff2",
-        "600": "https://cdn.fontshare.com/wf/TBPY7224OHOQTKCUDPPENW5SOBRIVH5U/H6OR66C3P35QMUQAHWHMOYRGTUNKUHS7/3AWNFIOPVJYZAPYDNA2VIZV6IPAL4AAC.woff2",
-        "700": "https://cdn.fontshare.com/wf/PXIVKALRLMP6WKDL26RB7UENDPE7CAGY/XANA3VW7A7XDGVUQFMQYVBK4DNXHMZAZ/5CYW7XHU27PPI4CLZVTX3DHT2OV6B7KG.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": false,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.6,
-        "width": 0.766,
-        "thickness": 0.5,
-        "expressiveness": 0.424,
-        "line_height": 1.15
-      }
-    },
-    {
-      "family": "Plein",
-      "provider": "fontshare",
-      "slug": "plein",
-      "category": "sans",
-      "display_voice": "studio_grotesque",
-      "fallback": "sans-serif",
-      "weights": [
-        300,
-        400,
-        500,
-        700,
-        900
-      ],
-      "woff2_files": {
-        "300": "https://cdn.fontshare.com/wf/I7B77Y5EXENYKOPCCIHY6G3IMY2GWKPE/AJBNJP4E4YX3GPYJQP34CKS7V24H63LX/PTDEYSNMFHSKPTJYUDB5NT6GPYNVMFOL.woff2",
-        "400": "https://cdn.fontshare.com/wf/KPP7PTIEVUFOAIUHFEZR32CC7MXUW4FO/SZUYWFM6G5VZGDODRNW3WTVNTZLUYT7T/PKLORZOG2NRJL4UEJVYU334KLICDN2UW.woff2",
-        "500": "https://cdn.fontshare.com/wf/LXBUVZ5GZM5VXMNBQTPWRERAJDBJJQRQ/VIZHC2BL4P47U6NUECP6HVLUHOMK4GNB/MNGXIZV722WRVVTC4EPCRCSLLB6OX4ZV.woff2",
-        "700": "https://cdn.fontshare.com/wf/MWTPXBQEIUM3HZSV5S7ELGRLSIE2PQWW/RIGN2UZVGZVE3KGJ7KUOAKK43ZYFMRFV/RDZVZJY7FMJJ4X6FSXLIXD57DCCWLB7A.woff2",
-        "900": "https://cdn.fontshare.com/wf/36DPRUSR7CTYT7H4AII2LFWUCUF34CG2/W7QIKH2GMJXGAO6PJ45CTJN6NB3YVVKU/Y2D4GNO2UQ5RKL4HM4YSLRJG7GIIDZON.woff2"
-      },
-      "has_italic": false,
-      "variable_axes": [],
-      "can_body": true,
-      "can_display": true,
-      "can_mono": false,
-      "metrics": {
-        "serifness": 0.0,
-        "width": 0.877,
-        "thickness": 0.5,
-        "expressiveness": 0.267,
-        "line_height": 1.15
       }
     },
     {

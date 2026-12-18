@@ -1,8 +1,6 @@
-# oneshot-design
+# oneshot-design (v3)
 
-An Agent Skill (`SKILL.md` + zero-dependency Python parametric synthesis & deterministic auditing engine) that prevents AI coding agents from producing:
-1. **1st-Order AI Slop** (`Inter`/`Roboto`, purple gradients, centered hero + pill badge + 3 equal feature cards).
-2. **2nd-OrderPreset & Wireframe Slop** (recycling 12 named JSON themes, falling back to Arial/Times on `file://`, or rendering 4 washed-out gray `1px` wireframe pages with `01 / 02 / 03` monospace lists and broken CSS Grid boxes).
+An Agent Skill (`SKILL.md` + `references/50-ai-tells.md` + zero-dependency Python parametric synthesis & deterministic auditing engine) that forces AI coding agents to build **4 genuinely distinct, non-slop websites first**—eliminating both 1st-order Tailwind/SaaS templates and 2nd-order 2026 AI design tells.
 
 ## Install
 
@@ -12,39 +10,41 @@ npx skills@latest add Bexx1107/oneshot-design
 
 ---
 
-## How v2 Works
+## What Makes v3 Different
 
-1. **4 Orthogonal Materiality & Atmosphere Worlds (Synthesized Parametrically in OKLCH):**
-   Every `diverge` run samples continuous $[0, 1]^{12}$ vectors via Latin Hypercube + Maximin sampling and synthesizes WCAG-verified (`>= 8.2:1` ink, `>= 4.75:1` muted) tokens across 4 genuinely distinct visual worlds:
-   - **`atmospheric-depth-showcase`** — Deep dark mineral ground, ambient radial lighting, multi-layer `box-shadow` elevation + specular inner highlights, tactile rounded controls (`12px–16px`), and `studio_grotesque` display typography.
-   - **`warm-editorial-publication`** — Authentic warm tinted paper (`C >= 0.020`, never cold gray), expressive `editorial_serif` headlines, flowing magazine prose, pull-quotes/captioned figures, underlined links, and **zero** rectangular card boxes or monospace chrome.
-   - **`bold-chromatic-poster`** — Saturated color-blocked grounds, `architectural_display` faces, custom geometric/illustrative SVG centerpiece, and high-contrast pill/bold buttons.
-   - **`precision-workbench-utility`** — Crisp luminous daylight workspace with an immediate interactive tool above the fold in a 100%-row-aligned grid *(the only slot allowed to use `--font-mono` UI labels or `01 / 02` indices)*.
+1. **4 Structurally Incompatible Spatial Macro-Architectures (Kills `[Left Text | Right Window]` Clones):**
+   - **`full-width-stage-over-plinth`** (`atmospheric-depth-showcase`) — Flush header, 3-cell horizontal header plinth (`[H1] | [Summary] | [1 CTA]`), and a **100%-width** elevated interactive domain stage below.
+   - **`broadsheet-3col-editorial`** (`warm-editorial-publication`) — Print masthead, **100%-width** oversized `editorial_serif` `<h1>`, and a **3-column** asymmetric magazine spread on warm tinted paper (`C >= 0.028`, zero boxes, zero buttons).
+   - **`inverted-left-visual-poster`** (`bold-chromatic-poster`) — Edge-to-edge chromatic color-blocked planes with the custom SVG diagram **first (left 58%)** and architectural typography **right (42%)**.
+   - **`app-shell-sidebar-workbench`** (`precision-workbench-utility`) — Persistent `220px` left workspace rail + immediate full-height interactive filterable explorer/matrix (zero marketing hero pitch).
 
-2. **`file://`-Safe Direct HTTPS WOFF2 + Full `latin-ext` (`č / š / ž`) Coverage:**
-   Compiled from **334 real `latin-ext` verified typefaces** across Google Fonts and Indian Type Foundry's Fontshare API (`data/typefaces.json`). Emits direct `https://cdn.fontshare.com/...woff2` `@font-face` rules (avoiding `api.fontshare.com/v2/css`'s protocol-relative `//` URLs that fail on `file://`), blocks MS Office clones (`Caladea`, `Carlito`, `Arimo`, `Tinos`), and bans bland workhorses (`Lora`, `Archivo`) from display headlines.
+2. **50 Concrete 2026 AI Design Tells Blocked Deterministically (`references/50-ai-tells.md` + `audit`):**
+   `scripts/diverge.py audit` statically parses HTML & CSS and hard-fails (`exit code 1`) on:
+   - Small eyebrow/kicker lines, glowing status dots, pill badges, or `·` triplets above `<h1>`
+   - Accent-colored `<em>`/`<span>` buzzwords inside `<h1>` or `background-clip: text` gradients
+   - Fake 3-dot macOS `.winbar` titlebars & simulated user/AI hero chat bubbles
+   - Floating `border-radius: 999px` frosted-glass pill navbars, `body::before` glow blobs, & CSS dot-matrix wallpapers
+   - Repeated 2-column hero splits, cloned 3-tab widgets, `[Solid] + [Ghost]` dual-CTA pairs, `li::before` colored-dot bullet lists, Gumroad hard-offset shadow spam, & `side-tab` border stripes
+   - Em-dash (`—`) addiction (`> 1` per preview), AI buzzwords, & self-conscious "honest AI" meta-copy (*"will not pretend otherwise"*, *"not a screenshot"*)
+   - Cliché/LCD novelty fonts (`Inter`, `Space Grotesk`, `Fraunces`, `Playfair`, `Segment`), `file://`-broken `api.fontshare.com` links, washed-out gray collisions, & DOM cloning
 
-3. **Deterministic HTML/CSS Slop, Homogeneity & Broken-Layout Auditor (`audit`):**
-   Hard-fails (`exit code 1`) on `file://`-incompatible font links, cliché/workhorse display fonts, `01 / 02 / 03` list monotony (`> 1` preview), `--font-mono` overuse (`> 1` preview), washed-out gray collisions (`dE_OKLab < 0.072`), missing `box-shadow` depth, uniform `--radius`, preview bloat (`> 340` lines), 4-corner HUD gimmicks, `repeat(3, 1fr)` grids, pill badges, gradient text, AI buzzwords, `transition: all`, `ease-in`, missing `prefers-reduced-motion`, and cloned DOM skeletons.
+3. **`file://`-Safe Direct HTTPS WOFF2 + Full `latin-ext` (`č/š/ž`) Coverage + Hard 4-Site Gate:**
+   - **302 real `latin-ext` verified typefaces** (`data/typefaces.json`) emitting direct `https://cdn.fontshare.com/...woff2` `@font-face` rules so `file://` never falls back to system Arial or Times New Roman.
+   - **`compile` and `audit --full-site` are locked in Python** until all 4 previews (`preview-1.html` .. `preview-4.html`) pass `audit`, preventing agents from picking 1 direction on their own.
 
 ---
 
-## CLI Reference
+## Structure
 
-```bash
-# 1. Synthesize 4 preset-free design contracts
-python scripts/diverge.py diverge "presentation page for local desktop AI agent"
-
-# 2. Create an interactive 1-4 keyboard + Desktop/Mobile iframe switcher
-python scripts/diverge.py switcher --out ./previews
-
-# 3. Deterministically audit all 4 previews (enforces <= 340-line focused scope & cross-preview divergence)
-python scripts/diverge.py audit ./previews/preview-1.html ./previews/preview-2.html ./previews/preview-3.html ./previews/preview-4.html
-
-# 4. Record user reaction into continuous taste memory
-python scripts/diverge.py feedback --liked "2" --disliked "1,4" --note "love the warm editorial direction"
-
-# 5. Compile winning direction & audit final full-site build
-python scripts/diverge.py compile 2
-python scripts/diverge.py audit --full-site ./index.html
+```text
+.
+├── SKILL.md                      # Agent workflow & Turn-1 4-site gate
+├── README.md                     # Documentation & CLI reference
+├── references/
+│   └── 50-ai-tells.md            # Complete catalog of 50 concrete 2026 AI design tells
+├── data/
+│   └── typefaces.json            # 302 latin-ext verified Google Fonts & Fontshare records
+└── scripts/
+    ├── diverge.py                # Stdlib parametric synthesizer, switcher & 50-tell auditor
+    └── build_typefaces.py        # Live API compiler for data/typefaces.json
 ```

@@ -66,7 +66,8 @@ NOVELTY_NAME_PATTERNS = re.compile(
     r"alkatra|arima|baloo|fredoka|comfortaa|quicksand|sniglet|chewy|bangers|"
     r"luckiest|boogaloo|carter|fugaz|racing|audiowide|orbitron|chakra|"
     r"sharpie|striper|zerone|kola|rx100|array|kihim|boxing|zina|pally|roundo|"
-    r"chillax|pilcrow|pramukh|paquito|hoover|quilon|nippo|excon|styro)\b",
+    r"chillax|pilcrow|pramukh|paquito|hoover|quilon|nippo|excon|styro|"
+    r"segment|technor|stardom|expose|bonny|telma|aktura|comico|kalam)\b",
     re.IGNORECASE,
 )
 
